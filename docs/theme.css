@@ -1,0 +1,362 @@
+/* 润泽说 · 道可道之唐诗 —— 版式层（品牌基因 + 苹果式秩序）
+ *
+ * 立场：不改成 iOS 皮肤，而是把「道可道」的纸墨基因留住——
+ *   纸色 #F7F4EE、墨 #2B2620、朱 #A6362C、宋体正文、细线装订。
+ * 借的是苹果那套秩序：字号层级分明、留白成节奏、发丝线代替描边、
+ * 一处只强调一个控件、圆角克制（6–8px，不做糖果）。
+ */
+
+:root {
+  --paper: #F7F4EE;
+  --card: #FFFDF8;
+  --ink: #2B2620;
+  --ink2: #6B6257;
+  --ink3: #9A9082;
+  --line: #E4DBCB;
+  --line2: #EFE8DA;
+  --red: #A6362C;
+  --redsoft: rgba(166, 54, 44, .07);
+  --serif: "Songti SC", "Noto Serif SC", "Source Han Serif SC", STSong, SimSun, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC",
+          "Helvetica Neue", Arial, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.9;
+  letter-spacing: .01em;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page { max-width: 760px; padding: 22px 20px 72px; }
+
+/* 顶栏：一行两枚小字，一条发丝线收口 */
+.top {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 12.5px; line-height: 1.5; letter-spacing: .08em;
+  color: var(--ink3);
+}
+.top span { white-space: nowrap; }
+.top span:first-child { letter-spacing: .12em; }
+.top span:last-child { color: var(--ink2); }
+
+/* 标题：宋体大字，字距放开，不加装饰 */
+h1 {
+  margin: 42px 0 12px;
+  font-family: var(--serif);
+  font-size: clamp(29px, 7.2vw, 42px);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: .14em;
+  text-indent: .14em;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.byline {
+  text-align: center; font-size: 15px; color: var(--ink2);
+  letter-spacing: .1em; margin-bottom: 22px;
+}
+
+/* 标签：细朱线小胶囊，像书页边上的批注 */
+.tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 26px; }
+.tag {
+  font-family: var(--sans);
+  font-size: 12.5px; line-height: 1.4; letter-spacing: .06em;
+  color: #8A5A52;
+  background: #FBF6F1;
+  border: 1px solid rgba(166, 54, 44, .22);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+/* 切换：一枚分段控件，只在当前项上给纸白与朱字 */
+.tabs {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; gap: 3px;
+  padding: 9px 3px;
+  background: var(--paper);
+  box-shadow: 0 10px 14px -14px rgba(60, 45, 30, .35);
+  border: 0; border-radius: 0;
+  max-width: none; margin: 0 0 22px;
+}
+.tabs:after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: var(--line);
+}
+.tabs button {
+  flex: 1 1 0; min-width: 0;
+  border: 0 !important; border-radius: 6px;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 16px; letter-spacing: .1em;
+  color: var(--ink2);
+  padding: 8px 4px !important;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease;
+}
+.tabs button.on {
+  background: var(--card); color: var(--red);
+  box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(60, 45, 30, .06);
+}
+.tabs button:after, .tabs button.on:after { content: none !important; }
+
+/* 正文卡片：纸白、8px 圆角、发丝边 */
+.kid, .par {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(60, 45, 30, .04);
+  padding: 28px 24px 24px !important;
+  margin: 0 0 22px;
+}
+.kid > h2:first-child, .par > h2:first-child { margin-top: 0; }
+
+.kid h2, .par h2 {
+  font-family: var(--serif);
+  font-size: 21px; font-weight: 600; letter-spacing: .08em;
+  color: var(--ink);
+  margin: 36px 0 12px; padding-left: 0;
+  border-left: 0 !important;
+}
+.kid h2:before, .par h2:before { content: none !important; }
+
+.kid h2:first-child, .par h2:first-child, .kid .kk {
+  font-family: var(--sans);
+  color: var(--ink3);
+  font-size: 12.5px; font-weight: 600; letter-spacing: .2em;
+  margin: 0 0 16px;
+}
+
+p { margin: 0 0 14px; }
+.kid p, .par p { font-size: 16.5px; line-height: 1.95; color: #37312A; }
+
+/* 三件事：行间发丝线，序号用朱色小字 */
+.steps { padding-left: 0; list-style: none; margin: 4px 0 0; }
+.steps li {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 14px 0; margin: 0;
+  background: none !important; border-left: 0 !important;
+  border-bottom: 1px solid var(--line2);
+  font-size: 16.5px; line-height: 1.9;
+}
+.steps li:last-child { border-bottom: 0; }
+.steps li b {
+  flex: 0 0 auto; min-width: 1.4em; white-space: nowrap;
+  color: var(--red) !important; font-weight: 600; letter-spacing: .1em;
+}
+
+/* 图：圆角 8，边框就是那条发丝线 */
+.fig { margin: 22px 0 26px; }
+.fig img, .fig .svgfig {
+  width: 100%; height: auto; display: block;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: #FBFAF6;
+}
+.fig figcaption {
+  margin-top: 10px; font-size: 12.5px; color: var(--ink3);
+  text-align: center; letter-spacing: .12em;
+}
+
+/* 线谱盘：不再套第二层框 */
+.scorebox { background: transparent; border: 0; border-radius: 0; padding: 0; margin: 0 0 18px; }
+.scorebox > svg { max-width: 100%; }
+
+/* 音频：标签在上（先说要听什么，再给播放器） */
+.audiorow { display: flex; flex-direction: column; margin: 18px auto 0; text-align: center; max-width: 460px; }
+.audiorow .audlab {
+  order: -1; margin: 0 0 8px;
+  font-family: var(--sans);
+  font-size: 12.5px; letter-spacing: .14em; color: var(--ink2);
+}
+.audiorow audio { width: 100%; height: 40px; display: block; border-radius: 8px; color-scheme: light; }
+
+.biglink { margin: 16px 0 0; text-align: center; }
+.biglink a:before { content: none !important; }
+.biglink a {
+  display: inline-block; font-size: 13.5px; letter-spacing: .12em;
+  color: var(--red); text-decoration: none;
+  border-bottom: 0; padding: 6px 13px;
+  background: var(--redsoft); border-radius: 999px;
+}
+
+/* 表格：去掉竖线，只留行间细线 */
+.par table {
+  width: 100%; border-collapse: collapse;
+  font-size: 15.5px; line-height: 1.8;
+  background: transparent; margin: 6px 0 18px;
+  table-layout: auto;
+}
+.par th {
+  font-family: var(--sans);
+  font-size: 12.5px; font-weight: 600; letter-spacing: .12em;
+  color: var(--ink3); text-align: left;
+  background: transparent; border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px 8px 0;
+}
+.par td {
+  border: 0; border-bottom: 1px solid var(--line2);
+  padding: 12px 10px 12px 0; vertical-align: top;
+  overflow-wrap: break-word;
+}
+.par td.k { color: var(--red); }
+
+.par tr:last-child td { border-bottom: 0; }
+
+/* 字源小卡 */
+.zibox {
+  background: #FBF8F1; border: 1px solid var(--line2);
+  border-radius: 6px; padding: 12px 8px !important;
+}
+
+.tip { font-size: 14px; color: var(--ink2); line-height: 1.9; }
+.warn, .note, .caution { border-radius: 6px; border: 0; background: var(--redsoft); padding: 14px 16px; }
+
+footer {
+  margin-top: 46px; padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 11.5px; letter-spacing: .08em; color: var(--ink3);
+}
+
+/* —— 手机 —— */
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .page { padding: 16px 16px 56px; }
+  .kid, .par { padding: 22px 16px 18px !important; margin: 0 0 18px; }
+  .kid p, .par p, .steps li { font-size: 16px; line-height: 1.95; }
+  h1 { margin-top: 32px; }
+  .tabs { gap: 2px; padding: 8px 2px; }
+  .tabs button { font-size: 15px; letter-spacing: .06em; }
+  .par table { font-size: 14.5px; }
+  .par td, .par th { padding-right: 8px; }
+
+  /* 窄屏：三栏参照表改为「标签 + 细目」的竖排，不再挤成两字一行 */
+  .par table, .par tbody, .par tr, .par td { display: block; }
+  .par thead { display: none; }
+  .par table { margin: 4px 0 16px; }
+  .par tr {
+    padding: 12px 0 11px !important;
+    border-bottom: 1px solid var(--line2) !important;
+  }
+  .par tr:last-child { border-bottom: 0; }
+  .par td {
+    border: 0 !important; padding: 0 !important;
+    font-size: 15.5px; line-height: 1.8;
+  }
+  .par td:first-child {
+    font-family: var(--sans) !important;
+    font-size: 13px !important; letter-spacing: .1em;
+    color: #8A5A52 !important;
+    margin: 0 0 3px;
+  }
+  .par td.k { color: #8A5A52; }
+  .par tr > td:nth-child(n+2) { color: #37312A; }
+  .par tr > td:nth-child(3) { color: var(--ink2); }
+}
+
+/* ============ 首页 ============ */
+
+.page > h2 {
+  font-family: var(--serif);
+  font-size: 22px; font-weight: 600; letter-spacing: .1em;
+  color: var(--ink);
+  margin: 44px 0 14px; padding: 0;
+  border-left: 0 !important; border-bottom: 0;
+}
+.page > h2:before { content: none !important; }
+
+.sub {
+  text-align: center; font-size: 13px; color: var(--ink3);
+  letter-spacing: .3em; margin-bottom: 26px;
+}
+.lead p { font-size: 16.5px; line-height: 1.95; color: #37312A; }
+.small { font-family: var(--sans); font-size: 13.5px; color: var(--ink2); line-height: 1.85; }
+
+/* 年龄：一行说明 + 四枚胶囊，选中用朱色实心 */
+.meta.chips {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  border: 0 !important; background: none !important; padding: 0 !important;
+  margin: 24px 0 6px;
+}
+.chip-label {
+  flex: 0 0 100%;
+  font-family: var(--sans);
+  font-size: 12.5px; color: var(--ink3); letter-spacing: .12em;
+  margin: 0 0 4px; border: 0 !important; padding: 0 !important;
+  background: none !important; box-shadow: none !important;
+}
+button.chip {
+  font-family: var(--sans);
+  font-size: 13.5px; line-height: 1.4; letter-spacing: .04em;
+  color: #6E6357; background: #FBF8F1 !important;
+  border: 1px solid var(--line) !important; border-radius: 999px;
+  padding: 8px 15px !important; margin: 0 !important;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+button.chip.on { background: var(--red) !important; color: #FFF9F3; border-color: var(--red) !important; }
+#filterNote { margin: 10px 0 0; }
+
+.cover { margin: 26px auto 0; max-width: 420px; }
+.cover img { border-radius: 8px; border: 1px solid var(--line); }
+.cover figcaption { font-size: 12px; color: var(--ink3); margin-top: 10px; letter-spacing: .12em; }
+
+/* 课目：一本书的目录页 */
+.lessons {
+  display: block !important;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+a.card {
+  display: block; position: relative;
+  padding: 13px 40px 13px 16px !important;
+  border-bottom: 1px solid var(--line2);
+  background: var(--card);
+  text-decoration: none;
+}
+a.card:last-child { border-bottom: 0; }
+a.card:after {
+  content: "›"; position: absolute; right: 15px; top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--sans); font-size: 20px; line-height: 1; color: #CFC5B4;
+}
+a.card:active { background: #FBF8F1; }
+a.card .n { display: block !important; font-family: var(--sans); font-size: 12px; color: var(--ink3); letter-spacing: .12em; }
+a.card .t { display: block !important; font-size: 17.5px; font-weight: 500; letter-spacing: .06em; color: var(--ink); margin-top: 1px; }
+a.card .d { display: block !important; font-family: var(--sans); font-size: 12.5px; color: var(--ink3); margin-top: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.page table { width: 100%; border-collapse: collapse; font-size: 15.5px; }
+.page th {
+  font-family: var(--sans); font-size: 12.5px; font-weight: 600; letter-spacing: .1em;
+  color: var(--ink3); text-align: left;
+  border: 0; border-bottom: 1px solid var(--line); padding: 8px 10px 8px 0;
+}
+.page td { border: 0; border-bottom: 1px solid var(--line2); padding: 11px 10px 11px 0; vertical-align: top; }
+.page td.k { color: var(--red); }
+
+.page p.small a { color: var(--red); text-decoration: none; border-bottom: 1px solid rgba(166, 54, 44, .3); }
+
+@media (max-width: 560px) {
+  .top { flex-direction: column; gap: 3px; align-items: flex-start; }
+  .top span { white-space: normal; }
+  a.card { padding: 12px 36px 12px 14px !important; }
+  a.card .t { font-size: 17px; }
+}
+
+/* 打印：回到白纸黑字 */
+@media print {
+  body { background: #fff; font-size: 11.5pt; }
+  .page { max-width: none; padding: 0; }
+  .kid, .par { border: 0; box-shadow: none; border-radius: 0; padding: 0 !important; background: #fff; }
+  .tabs { display: none; }
+}

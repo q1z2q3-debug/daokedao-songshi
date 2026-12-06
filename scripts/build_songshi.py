@@ -1,0 +1,283 @@
+# -*- coding: utf-8 -*-
+"""《润泽说 道可道之宋诗》课页装配器。
+
+数据：scripts/data_*.py，每个模块暴露 LESSONS = [dict, ...]。
+产物：docs/lessonNNN.html、docs/index.html、docs/fig/线谱-NNN.svg（同时内联进页面）。
+
+体例与《道可道之唐诗》一致：base.css 是骨架，theme.css 是版式层。
+"""
+import os, re, glob, importlib.util, json
+from pypinyin import lazy_pinyin, Style
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DOCS = os.path.join(ROOT, "docs")
+sys_path = os.path.join(ROOT, "scripts")
+import sys
+sys.path.insert(0, sys_path)
+from pinyin_tone_score import build as build_score  # noqa
+
+BOOK = "润泽说 道可道之宋诗 · 蒙学"
+CN = "〇一二三四五六七八九"
+
+
+def cn_num(n, width=3):
+    s = "".join(CN[int(c)] for c in str(n))
+    return "〇" * (width - len(s)) + s
+
+
+def load_lessons():
+    out = []
+    for f in sorted(glob.glob(os.path.join(sys_path, "data_*.py"))):
+        spec = importlib.util.spec_from_file_location(os.path.basename(f)[:-3], f)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        out.extend(m.LESSONS)
+    out.sort(key=lambda d: d["no"])
+    return out
+
+
+def clauses_of(lines):
+    """按句读切成「一句一谱」：一行不超七字，谱面才不挤。"""
+    out = []
+    for line in lines:
+        for c in re.findall(r"[^，。？！；]+[，。？！；]?", line):
+            c = c.strip()
+            if c:
+                out.append(c)
+    return out
+
+
+def phrases_of(lines):
+    """把诗句切成「一行一谱」的字块，带拼音与调号。"""
+    rows = []
+    for line in lines:
+        # 去掉标点，但保留「，。？！」作为断句的停顿（不占格）
+        text = re.sub(r"[，。？！、；：“”‘’《》（）·]", "", line)
+        py = lazy_pinyin(text, style=Style.TONE3, neutral_tone_with_five=False)
+        row = []
+        for ch, p in zip(text, py):
+            tone = 0
+            m = re.search(r"([1-5])$", p)
+            if m:
+                tone = int(m.group(1))
+                tone = 0 if tone == 5 else tone
+                p = p[: -1]
+            row.append((ch, p, tone))
+        rows.append(row)
+    return rows
+
+
+HEAD = """<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="theme.css">
+<style>.poem{{line-height:2.05}}.poem div{{margin:3px 0}}</style>
+</head>"""
+
+TABS = """<div class="tabs">
+  <button data-v="kid" class="on">儿童版</button>
+  <button data-v="parent">家长版</button>
+  <button data-v="both">对读</button>
+  <button data-v="print" onclick="window.print()">打印</button>
+</div>"""
+
+JS = """<script>
+(function(){
+  var b=document.body;
+  document.querySelectorAll('.tabs button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var v=btn.dataset.v; if(v==='print') return;
+      b.className='v-'+v;
+      document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
+      btn.classList.add('on');
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+})();
+</script>"""
+
+
+def lesson_page(d, svg):
+    no = d["no"]
+    tag_html = "".join(f'<span class="tag">{t}</span>' for t in d["tags"])
+    poem_lines = "".join(f'<div>{c}</div>' for c in clauses_of(d["lines"]))
+    what = "\n".join(f"  <p>{p}</p>" for p in d["kid"]["what"])
+    steps = "\n".join(f'    <li><b>{a}</b>{b}</li>' for a, b in d["kid"]["steps"])
+    zis = "\n".join(
+        f'    <div class="zibox"><span class="z">{c}</span><span class="s">{s}</span></div>'
+        for c, s in d["kid"]["zi"])
+    why = "\n".join(f"  <p>{p}</p>" for p in d["par"]["why"])
+    struct = "\n".join(
+        f'  <tr><td class="k">{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in d["par"]["struct"])
+    zuo = "\n".join(f"  <p>{p}</p>" for p in d["par"]["zuozhe"])
+    qs = "\n".join(f"  <li>{q}<span class=\"ans\">要点：{a}</span></li>" for q, a in d["par"]["questions"])
+    tili = ""
+    if d["par"].get("note"):
+        tili = (f'  <h2>给家长的一句</h2>\n  <div class="gloss">{d["par"]["note"]}</div>')
+
+    return f"""{HEAD.format(title=f'第{no:03d}课 {d["title"]} · 儿童版／家长版 · 润泽说 道可道之宋诗',
+                        desc=f'{d["title"]}，{d["author"]}。儿童版拼音声调线谱与田字格，家长版讲义与作者详解。')}
+<body class="v-kid"><div class="page">
+
+<div class="top"><span>{BOOK}</span><span>第{cn_num(no)}课</span></div>
+<h1 style="font-size:min(33px, calc(330px / {max(len(d["title"]),3)}))">{("　" if len(d["title"])<=3 else "").join(d["title"])}</h1>
+<div class="byline">宋 · {d["author"]}　｜　{d["genre"]}</div>
+<div class="tags">{tag_html}</div>
+
+{TABS}
+
+<div class="wrap2">
+
+<!-- ================= 儿童版 ================= -->
+<section class="v-kid kid">
+  <div class="kk">儿 童 版</div>
+  <div class="poem">{poem_lines}</div>
+  <div class="scorebox">
+{svg}
+  </div>
+  <h2>这首诗在说什么</h2>
+{what}
+  <h2>现在做三件事</h2>
+  <ul class="steps">
+{steps}
+  </ul>
+  <h2>认三个字</h2>
+  <div class="zirow">
+{zis}
+  </div>
+</section>
+
+<!-- ================= 家长版 ================= -->
+<section class="v-parent par">
+  <div class="pp">家 长 版 · 讲 义</div>
+  <h2>为什么第{d["no_cn"]}首是它</h2>
+{why}
+  <h2>结构</h2>
+  <table>
+    <thead><tr><th>句</th><th>写什么</th><th>怎么用</th></tr></thead>
+    <tbody>
+{struct}
+    </tbody>
+  </table>
+  <h2>作者详解</h2>
+{zuo}
+  <h2>四问与答案要点</h2>
+  <ol>
+{qs}
+  </ol>
+{tili}
+</section>
+
+</div>
+
+<footer><span>{BOOK} · 第{no:03d}课</span><span>一课一首 · 儿童版与家长版对读</span></footer>
+</div>
+{JS}
+</body></html>
+"""
+
+
+def build_lesson(d):
+    phrases = phrases_of(clauses_of(d["lines"]))
+    svgpath = os.path.join(DOCS, "fig", f'线谱-{d["no"]:03d}.svg')
+    build_score(d["title"], f'{d["no"]:03d}', phrases, svgpath, embed=True)
+    s = open(svgpath, encoding="utf-8").read()
+    s = re.sub(r"^<\?xml[^>]*\?>\s*", "", s).replace("<svg ", '<svg class="tonefig" ', 1)
+    open(os.path.join(DOCS, f'lesson{d["no"]:03d}.html'), "w", encoding="utf-8").write(lesson_page(d, s))
+    return svgpath
+
+
+def index_page(lessons):
+    secs = {}
+    for d in lessons:
+        secs.setdefault(d["sec"], []).append(d)
+    blocks = []
+    for sec, items in secs.items():
+        cards = "\n".join(
+            f'    <a class="card" href="lesson{d["no"]:03d}.html" data-band="{d["band_key"]}">'
+            f'<span class="n">{d["no"]:03d}</span><span class="t">{d["title"]}</span>'
+            f'<span class="d">{d["author"]} · {d["genre"]}</span></a>'
+            for d in items)
+        blocks.append(f'  <h2>{sec}（{len(items)} 首）</h2>\n  <div class="lessons">\n{cards}\n  </div>')
+    body = "\n".join(blocks)
+    total = len(lessons)
+    html = f"""{HEAD.format(title="润泽说 道可道之宋诗 · 蒙学读本", desc="九十九课之宋诗部分：一课一首，拼音声调线谱、田字格、家长版讲义与作者详解。")}
+<body><div class="page">
+<div class="top"><span>{BOOK}</span><span>宋诗六十四课 · 连载</span></div>
+<h1>宋　诗</h1>
+<div class="sub">润 泽 说 · 道 可 道 · 蒙 学 读 本</div>
+
+<div class="lead">
+<p>宋人把日子写成了诗：村口的一条篱笆、池塘里的一片小荷、雪夜里的一枝梅。这一卷从宋诗里挑六十四首，按「启蒙村居、山水行旅、四时节令、理趣咏物」四段编次，一课一首，只收孩子念一遍就能看见画面的。</p>
+<p>每课三层：一张拼音声调线谱（五条横线是五度高低，红线是字调走向，线长音长），接拼音与田字格，读、唱、写共用一条视线；儿童版说这首诗在说什么、做三件事、认三个字；家长版讲这一首为什么在这里、结构怎么搭、作者是谁、四问怎么答。</p>
+</div>
+
+<div class="meta chips">
+  <span class="chip-label">按年龄看</span>
+  <button class="chip on" data-band="all">全部 · {total} 首</button>
+  <button class="chip" data-band="chu">初段 3–6 岁</button>
+  <button class="chip" data-band="zhong">中段 6–8 岁</button>
+  <button class="chip" data-band="gao">高段 8–11 岁</button>
+</div>
+<p class="small" id="filterNote"></p>
+
+{body}
+
+<h2>怎么用这一卷</h2>
+<table>
+  <tr><th>次序</th><th>做什么</th><th>要点</th></tr>
+  <tr><td class="k">一</td><td>先听三遍</td><td>不看字，只听调；平声拖长，仄声收住。</td></tr>
+  <tr><td class="k">二</td><td>照线谱念</td><td>手指点着一格一格走，一字一顿，句末换气。</td></tr>
+  <tr><td class="k">三</td><td>描三个字</td><td>只描三个，描完就停，留一点没描完的想头。</td></tr>
+  <tr><td class="k">四</td><td>问四句</td><td>家长版四问，孩子答不上来就换一句问。</td></tr>
+</table>
+
+<footer><span>{BOOK}</span><span>本卷连载中 · 已开 {total} 课</span></footer>
+</div>
+<script>
+(function(){{
+  var cards=[].slice.call(document.querySelectorAll('a.card'));
+  var note=document.getElementById('filterNote');
+  function apply(band){{
+    var n=0;
+    cards.forEach(function(c){{
+      var ok = band==='all' || c.dataset.band===band;
+      c.style.display = ok?'':'none';
+      if(ok) n++;
+    }});
+    note.textContent = band==='all' ? '' : ('以下 '+n+' 首');
+  }}
+  document.querySelectorAll('button.chip').forEach(function(b){{
+    b.addEventListener('click',function(){{
+      document.querySelectorAll('button.chip').forEach(function(x){{x.classList.remove('on')}});
+      b.classList.add('on'); apply(b.dataset.band);
+      if(b.dataset.band!=='all') document.querySelector('.lessons').scrollIntoView({{behavior:'smooth',block:'start'}});
+    }});
+  }});
+  var h=location.hash.replace('#','');
+  if(h){{var m={{chu:'chu',zhong:'zhong',gao:'gao'}}[h]; if(m){{var btn=document.querySelector('button.chip[data-band="'+m+'"]'); if(btn) btn.click();}}}}
+}})();
+</script>
+</body></html>
+"""
+    open(os.path.join(DOCS, "index.html"), "w", encoding="utf-8").write(html)
+
+
+def main():
+    lessons = load_lessons()
+    for d in lessons:
+        d["no_cn"] = f'{d["no"]:03d}'
+        if "band_key" not in d:
+            d["band_key"] = "chu" if d.get("band", "").startswith("初") else (
+                "zhong" if d.get("band", "").startswith("中") else "gao")
+        build_lesson(d)
+        print("ok", d["no"], d["title"])
+    index_page(lessons)
+    print("index:", len(lessons), "课")
+
+
+if __name__ == "__main__":
+    main()

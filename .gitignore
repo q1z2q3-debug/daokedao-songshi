@@ -1,0 +1,4 @@
+docs/fig/*.png
+*.apk
+dist/
+__pycache__/

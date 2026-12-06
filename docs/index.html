@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>润泽说 道可道之宋诗 · 蒙学读本</title>
+<meta name="description" content="九十九课之宋诗部分：一课一首，拼音声调线谱、田字格、家长版讲义与作者详解。">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="theme.css">
+<style>.poem{line-height:2.05}.poem div{margin:3px 0}</style>
+</head>
+<body><div class="page">
+<div class="top"><span>润泽说 道可道之宋诗 · 蒙学</span><span>宋诗六十四课 · 连载</span></div>
+<h1>宋　诗</h1>
+<div class="sub">润 泽 说 · 道 可 道 · 蒙 学 读 本</div>
+
+<div class="lead">
+<p>宋人把日子写成了诗：村口的一条篱笆、池塘里的一片小荷、雪夜里的一枝梅。这一卷从宋诗里挑六十四首，按「启蒙村居、山水行旅、四时节令、理趣咏物」四段编次，一课一首，只收孩子念一遍就能看见画面的。</p>
+<p>每课三层：一张拼音声调线谱（五条横线是五度高低，红线是字调走向，线长音长），接拼音与田字格，读、唱、写共用一条视线；儿童版说这首诗在说什么、做三件事、认三个字；家长版讲这一首为什么在这里、结构怎么搭、作者是谁、四问怎么答。</p>
+</div>
+
+<div class="meta chips">
+  <span class="chip-label">按年龄看</span>
+  <button class="chip on" data-band="all">全部 · 12 首</button>
+  <button class="chip" data-band="chu">初段 3–6 岁</button>
+  <button class="chip" data-band="zhong">中段 6–8 岁</button>
+  <button class="chip" data-band="gao">高段 8–11 岁</button>
+</div>
+<p class="small" id="filterNote"></p>
+
+  <h2>启蒙村居（12 首）</h2>
+  <div class="lessons">
+    <a class="card" href="lesson001.html" data-band="chu"><span class="n">001</span><span class="t">宿新市徐公店</span><span class="d">杨万里 · 七言绝句</span></a>
+    <a class="card" href="lesson002.html" data-band="chu"><span class="n">002</span><span class="t">小池</span><span class="d">杨万里 · 七言绝句</span></a>
+    <a class="card" href="lesson003.html" data-band="chu"><span class="n">003</span><span class="t">晓出净慈寺送林子方</span><span class="d">杨万里 · 七言绝句</span></a>
+    <a class="card" href="lesson004.html" data-band="chu"><span class="n">004</span><span class="t">闲居初夏午睡起</span><span class="d">杨万里 · 七言绝句</span></a>
+    <a class="card" href="lesson005.html" data-band="chu"><span class="n">005</span><span class="t">四时田园杂兴（梅子金黄）</span><span class="d">范成大 · 七言绝句</span></a>
+    <a class="card" href="lesson006.html" data-band="chu"><span class="n">006</span><span class="t">夏日田园杂兴（昼出耘田）</span><span class="d">范成大 · 七言绝句</span></a>
+    <a class="card" href="lesson007.html" data-band="chu"><span class="n">007</span><span class="t">乡村四月</span><span class="d">翁卷 · 七言绝句</span></a>
+    <a class="card" href="lesson008.html" data-band="zhong"><span class="n">008</span><span class="t">清平乐·村居</span><span class="d">辛弃疾 · 词 · 清平乐</span></a>
+    <a class="card" href="lesson009.html" data-band="chu"><span class="n">009</span><span class="t">梅花</span><span class="d">王安石 · 五言绝句</span></a>
+    <a class="card" href="lesson010.html" data-band="chu"><span class="n">010</span><span class="t">元日</span><span class="d">王安石 · 七言绝句</span></a>
+    <a class="card" href="lesson011.html" data-band="zhong"><span class="n">011</span><span class="t">泊船瓜洲</span><span class="d">王安石 · 七言绝句</span></a>
+    <a class="card" href="lesson012.html" data-band="zhong"><span class="n">012</span><span class="t">书湖阴先生壁</span><span class="d">王安石 · 七言绝句</span></a>
+  </div>
+
+<h2>怎么用这一卷</h2>
+<table>
+  <tr><th>次序</th><th>做什么</th><th>要点</th></tr>
+  <tr><td class="k">一</td><td>先听三遍</td><td>不看字，只听调；平声拖长，仄声收住。</td></tr>
+  <tr><td class="k">二</td><td>照线谱念</td><td>手指点着一格一格走，一字一顿，句末换气。</td></tr>
+  <tr><td class="k">三</td><td>描三个字</td><td>只描三个，描完就停，留一点没描完的想头。</td></tr>
+  <tr><td class="k">四</td><td>问四句</td><td>家长版四问，孩子答不上来就换一句问。</td></tr>
+</table>
+
+<footer><span>润泽说 道可道之宋诗 · 蒙学</span><span>本卷连载中 · 已开 12 课</span></footer>
+</div>
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('a.card'));
+  var note=document.getElementById('filterNote');
+  function apply(band){
+    var n=0;
+    cards.forEach(function(c){
+      var ok = band==='all' || c.dataset.band===band;
+      c.style.display = ok?'':'none';
+      if(ok) n++;
+    });
+    note.textContent = band==='all' ? '' : ('以下 '+n+' 首');
+  }
+  document.querySelectorAll('button.chip').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.querySelectorAll('button.chip').forEach(function(x){x.classList.remove('on')});
+      b.classList.add('on'); apply(b.dataset.band);
+      if(b.dataset.band!=='all') document.querySelector('.lessons').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  var h=location.hash.replace('#','');
+  if(h){var m={chu:'chu',zhong:'zhong',gao:'gao'}[h]; if(m){var btn=document.querySelector('button.chip[data-band="'+m+'"]'); if(btn) btn.click();}}
+})();
+</script>
+</body></html>
