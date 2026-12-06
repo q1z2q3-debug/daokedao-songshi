@@ -59,6 +59,16 @@ PYFIX = {
     (19, "散"): ("sǎn", 3),
     (22, "着"): ("zháo", 2),
     (23, "稚"): ("zhì", 4),
+    (25, "豚"): ("tún", 2),
+    (27, "箨"): ("tuò", 4),
+    (29, "聿"): ("yù", 4),
+    (30, "挑"): ("tiǎo", 3),
+    (34, "见"): ("xiàn", 4),
+    (35, "校"): ("jiào", 4),
+    (38, "为"): ("wèi", 4),
+    (43, "崦"): ("yān", 1),
+    (43, "饷"): ("xiǎng", 3),
+    (44, "袅"): ("niǎo", 3),
 }
 
 
@@ -141,7 +151,7 @@ def lesson_page(d, svg):
 <body class="v-kid"><div class="page">
 
 <div class="top"><span>{BOOK}</span><span>第{cn_num(no)}课</span></div>
-<h1 style="font-size:min(33px, calc(330px / {max(len(d["title"]),3)}))">{("　" if len(d["title"])<=3 else "").join(d["title"])}</h1>
+<h1 style="font-size:min(33px, calc(320px / {max(len(d["title"]),3)}));letter-spacing:{'0.06em' if len(d['title'])>8 else '0.14em'}">{("　" if len(d["title"])<=3 else "").join(d["title"])}</h1>
 <div class="byline">宋 · {d["author"]}　｜　{d["genre"]}</div>
 <div class="tags">{tag_html}</div>
 
