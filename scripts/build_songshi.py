@@ -178,8 +178,7 @@ def lesson_page(d, svg):
   <div class="scorebox">
 {svg}
   </div>
-  <div class="audiorow"><div class="audlab">跟 读 · 报题起头，一句一顿，留出跟的时间</div><audio controls preload="metadata"></audio></div>
-  <div class="audiorow"><div class="audlab">吟 唱 · 琴歌调子，可以跟着哼</div><audio controls preload="metadata"></audio></div>
+  <div class="audiorow"><div class="audlab">朗 诵 · 报题起头，一句一顿，一气读下来</div><audio controls preload="metadata"></audio></div>
   <h2>这首诗在说什么</h2>
 {what}
   <h2>现在做三件事</h2>

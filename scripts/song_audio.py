@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""宋诗卷音轨装配：报题 + 逐句跟读 + 连读 → 底乐 → mp3；吟唱降调后配乐。
+"""宋诗卷音轨装配：报题一遍 + 全诗朗诵 → 底乐 → mp3。一条轨，一课一件。
 
 输入（音频/ 目录，每课五条，全部来自 TTS）：
     第NNN课-报题.wav         「诗名，宋，作者」
@@ -106,88 +106,58 @@ def lesson_clauses(code):
     raise KeyError(code)
 
 
-def build(code, title, bgm_read, bgm_chant):
+def build(code, title, bgm):
     intro = os.path.join(AUD, f"第{code}课-报题.wav")
     ra, rb = (os.path.join(AUD, f"第{code}课-跟读-{x}.wav") for x in "ab")
-    cat = os.path.join(AUD, f"第{code}课-吟唱-原.wav")
     if not (os.path.exists(ra) and os.path.exists(rb)) and os.path.exists(
             os.path.join(AUD, f"第{code}课-跟读-原.wav")):
         ra, rb = (os.path.join(AUD, f"第{code}课-跟读-原.wav"), None)
-    ca, cb = (os.path.join(AUD, f"第{code}课-吟唱-{x}.wav") for x in "ab")
-    need = [intro, ra, ca, cb] if rb is None else [intro, ra, rb, ca, cb]
+    need = [intro, ra] if rb is None else [intro, ra, rb]
     for f in need:
         assert os.path.exists(f), f"缺 {f}"
 
-    # ---------- 跟读：每句按字数定目标时长（0.85 秒/字），偏快就拉慢 ----------
-    want = [max(len(c.strip("，。？！；")) * 0.55, 3.0) for c in lesson_clauses(code)]
-    sents = []
+    # ---------- 朗诵：一句一句，句间 0.8 秒，只念一遍 ----------
+    want = [max(len(c.strip("，。？！；")) * 0.52, 2.8) for c in lesson_clauses(code)]
     if rb is None:
         chunks = split_clauses4(ra)
     else:
         chunks = []
         for p in (ra, rb):
             chunks += split2(p)
+    sents = []
     for k, s in enumerate(chunks):
         w_ = os.path.join(AUD, f"_r{code}{k}.wav")
-        (level(s)).export(w_, format="wav")
-        tgt = want[k] if k < len(want) else 6.0
+        level(s).export(w_, format="wav")
+        tgt = want[k] if k < len(want) else 5.5
         s2 = AudioSegment.from_wav(fit_len(w_, tgt))
-        sents.append(level(s2) + gap(0.12))
+        sents.append(level(s2) + gap(0.1))
         os.remove(w_)
+
     i = level(AudioSegment.from_wav(intro))
-    head = gap(0.2) + i + gap(0.9) + i + gap(1.2)
-    body, cont = None, None
-    for s in sents:
-        body = s if body is None else body + gap(2.2) + s
-        cont = s if cont is None else cont + gap(0.5) + s
-    whole = head + body + gap(1.2) + cont + gap(2.6)
+    whole = gap(0.3) + i + gap(1.0)
+    for k, seg in enumerate(sents):
+        whole += seg + (gap(0.8) if k < len(sents) - 1 else gap(2.8))
+
     v = os.path.join(AUD, f"_v{code}.wav")
     whole.export(v, format="wav")
     m = os.path.join(AUD, f"_m{code}.wav")
-    pa.mix(v, os.path.join(AUD, f"底乐-{bgm_read}.wav"), m)
+    pa.mix(v, os.path.join(AUD, f"底乐-{bgm}.wav"), m)
     w = os.path.join(AUD, f"_n{code}.wav")
     pa.norm(m, w)
-    read_mp3 = os.path.join(AUD, f"第{code}课-{title}-跟读.mp3")
-    to_mp3(w, read_mp3)
-
-    # ---------- 吟唱：两段各自降到同一基频再拼 ----------
-    segs = []
-    for k, p in enumerate((ca, cb)):
-        p = fit_len(p, 15.4)
-        raw_f0 = pa.f0(p)
-        shifted = os.path.join(AUD, f"_s{code}{k}.wav")
-        r = pitch_to(p, shifted, raw_f0)
-        sf0 = pa.f0(shifted)
-        assert 105 <= sf0 <= 126, f"吟唱段{k} 降到 {sf0:.1f}Hz，越界"
-        segs.append(level(AudioSegment.from_wav(shifted)) + gap(0.3))
-        print(f"       吟唱段{k} 源 {raw_f0:.1f}Hz ×{r:.3f} → {sf0:.1f}Hz")
-    chant = gap(0.4) + segs[0] + gap(2.0) + segs[1] + gap(2.8)
-    cw = os.path.join(AUD, f"_c{code}.wav")
-    chant.export(cw, format="wav")
-    cm = os.path.join(AUD, f"_cm{code}.wav")
-    pa.mix(cw, os.path.join(AUD, f"底乐-{bgm_chant}.wav"), cm)
-    cn = os.path.join(AUD, f"_cn{code}.wav")
-    pa.norm(cm, cn)
-    chant_mp3 = os.path.join(AUD, f"第{code}课-{title}-吟唱.mp3")
-    to_mp3(cn, chant_mp3)
-
-    f0 = pa.f0(cw)
-    assert 100 <= f0 <= 130, f"吟唱基频越界 {f0:.1f}Hz"
-    for f in (v, m, w, cw, cm, cn, os.path.join(AUD, f"_s{code}0.wav"),
-              os.path.join(AUD, f"_s{code}1.wav")):
+    mp3 = os.path.join(AUD, f"第{code}课-{title}-朗诵.mp3")
+    to_mp3(w, mp3)
+    for f in (v, m, w):
         if os.path.exists(f):
             os.remove(f)
-    print(f"{code} {title}  跟读 {pa.dur(read_mp3):.1f}s 吟唱 {pa.dur(chant_mp3):.1f}s "
-          f"f0 {f0:.1f}Hz")
-    return read_mp3, chant_mp3
+    print(f"{code} {title}  朗诵 {pa.dur(mp3):.1f}s  {os.path.getsize(mp3)//1024} KB  {bgm}")
+    return mp3
 
 
 def embed(code, title):
     page = os.path.join(DOCS, f"lesson{code}.html")
-    pa.embed(page, os.path.join(AUD, f"第{code}课-{title}-跟读.mp3"),
-             os.path.join(AUD, f"第{code}课-{title}-吟唱.mp3"))
+    pa.embed(page, os.path.join(AUD, f"第{code}课-{title}-朗诵.mp3"))
     pa.verify(page)
 
 
 if __name__ == "__main__":
-    print("use run_batch.py")
+    print("python3 -c \"import sys;sys.path.insert(0,'scripts');import song_audio as s;s.build('001','题名','竹笛远山')\"")
