@@ -69,6 +69,18 @@ PYFIX = {
     (43, "崦"): ("yān", 1),
     (43, "饷"): ("xiǎng", 3),
     (44, "袅"): ("niǎo", 3),
+    (46, "簌"): ("sù", 4),
+    (46, "缲"): ("qiāo", 1),
+    (47, "纤"): ("xiān", 1),
+    (49, "阙"): ("què", 4),
+    (49, "胜"): ("shēng", 1),
+    (49, "绮"): ("qǐ", 3),
+    (50, "看"): ("kān", 1),
+    (56, "降"): ("xiáng", 2),
+    (62, "折"): ("zhé", 2),
+    (63, "那"): ("nǎ", 3),
+    (64, "啭"): ("zhuàn", 4),
+    (64, "蔷"): ("qiáng", 2),
 }
 
 
@@ -234,7 +246,7 @@ def index_page(lessons):
     total = len(lessons)
     html = f"""{HEAD.format(title="润泽说 道可道之宋诗 · 蒙学读本", desc="九十九课之宋诗部分：一课一首，拼音声调线谱、田字格、家长版讲义与作者详解。")}
 <body><div class="page">
-<div class="top"><span>{BOOK}</span><span>宋诗六十四课 · 连载</span></div>
+<div class="top"><span>{BOOK}</span><span>宋诗六十四课 · 全</span></div>
 <h1>宋　诗</h1>
 <div class="sub">润 泽 说 · 道 可 道 · 蒙 学 读 本</div>
 
@@ -250,6 +262,7 @@ def index_page(lessons):
   <button class="chip" data-band="zhong">中段 6–8 岁</button>
   <button class="chip" data-band="gao">高段 8–11 岁</button>
 </div>
+<style>@media(max-width:560px){.page thead{display:none}.page table td:first-child{white-space:nowrap}}</style>
 <p class="small" id="filterNote"></p>
 
 {body}
@@ -263,7 +276,7 @@ def index_page(lessons):
   <tr><td class="k">四</td><td>问四句</td><td>家长版四问，孩子答不上来就换一句问。</td></tr>
 </table>
 
-<footer><span>{BOOK}</span><span>本卷连载中 · 已开 {total} 课</span></footer>
+<footer><span>{BOOK}</span><span>全卷六十四课 · 完</span></footer>
 </div>
 <script>
 (function(){{
