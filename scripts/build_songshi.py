@@ -262,7 +262,7 @@ def index_page(lessons):
   <button class="chip" data-band="zhong">中段 6–8 岁</button>
   <button class="chip" data-band="gao">高段 8–11 岁</button>
 </div>
-<style>@media(max-width:560px){.page thead{display:none}.page table td:first-child{white-space:nowrap}}</style>
+<style>@media(max-width:560px){{.page thead{{display:none}}.page table td:first-child{{white-space:nowrap}}}}</style>
 <p class="small" id="filterNote"></p>
 
 {body}
