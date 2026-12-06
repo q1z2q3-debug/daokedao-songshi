@@ -47,7 +47,22 @@ def clauses_of(lines):
     return out
 
 
-def phrases_of(lines):
+# 多音字校订：键为（课号, 字），值为（拼音, 调号）。每课只改第一次出现。
+PYFIX = {
+    (1, "宿"): ("sù", 4),
+    (8, "亡"): ("wú", 2),
+    (8, "剥"): ("bāo", 1),
+    (11, "还"): ("huán", 2),
+    (12, "闼"): ("tà", 4),
+    (13, "陂"): ("bēi", 1),
+    (14, "楝"): ("liàn", 4),
+    (19, "散"): ("sǎn", 3),
+    (22, "着"): ("zháo", 2),
+    (23, "稚"): ("zhì", 4),
+}
+
+
+def phrases_of(lines, no=None):
     """把诗句切成「一行一谱」的字块，带拼音与调号。"""
     rows = []
     for line in lines:
@@ -62,6 +77,9 @@ def phrases_of(lines):
                 tone = int(m.group(1))
                 tone = 0 if tone == 5 else tone
                 p = p[: -1]
+            fix = PYFIX.get((no, ch))
+            if fix:
+                p, tone = fix
             row.append((ch, p, tone))
         rows.append(row)
     return rows
@@ -181,7 +199,7 @@ def lesson_page(d, svg):
 
 
 def build_lesson(d):
-    phrases = phrases_of(clauses_of(d["lines"]))
+    phrases = phrases_of(clauses_of(d["lines"]), d["no"])
     svgpath = os.path.join(DOCS, "fig", f'线谱-{d["no"]:03d}.svg')
     build_score(d["title"], f'{d["no"]:03d}', phrases, svgpath, embed=True)
     s = open(svgpath, encoding="utf-8").read()
