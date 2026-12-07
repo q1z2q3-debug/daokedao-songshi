@@ -1,4 +1,8 @@
 docs/fig/*.png
 *.apk
+!docs/dl/*.apk
+*.idsig
+*.keystore
+!scripts/build_apk_assets.py
 dist/
 __pycache__/
