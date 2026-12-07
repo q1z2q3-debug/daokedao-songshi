@@ -10,3 +10,10 @@
 本卷只收宋诗（含宋词数首），不含补遗唐音。
 
 配图：008–030 已供 19 幅（1328×1776），其中 030 起为沙箱内分层代码作画，见 `book/配图准则.md` 与 `scripts/scenepaint.py`；其余课仍待供。
+
+## 安卓离线包
+
+- 当前版：`daokedao-songshi-v0.7.2.apk`（35.7 MB，`versionCode 72`），见 `docs/dl/`，直链 https://q1z2q3-debug.github.io/daokedao-songshi/dl/daokedao-songshi-v0.7.2.apk
+- 历次包在 `docs/dl/` 只增不删，清单与哈希见 `docs/dl/README.md` 与 `SHA256SUMS.txt`
+- 出包工程 `dist/apk-songshi/`（aapt2 → javac → d8 → zipalign → apksigner 手工链，不进库）、`scripts/build_apk_assets.py`、`.github/workflows/apk.yml`
+- 六十四课整本离线：零权限、断网可读、宋体内置，64 条朗诵音轨与 64 幅主图全在包内
