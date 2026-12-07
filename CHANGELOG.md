@@ -1,3 +1,10 @@
+
+## v0.7.2 安卓包（APK）首发
+
+- 出包 `dist/daokedao-songshi-v0.7.2.apk`：37.4 MB、35.7 MB 显示体积，versionCode 72 / versionName 0.7.2，包名 com.runze.daokedaosongshi，minSdk 21 / targetSdk 35。
+- 正式签名 `runze-release`（证书 SHA-256 AB46BEAD… 系列），v1/v2/v3 三签齐、zipalign 4 通过；dex 5428 字节含 `com.runze.daokedaosongshi.MainActivity` 与三个 WebViewClient 内部类，非占位。
+- 服务端已核：签名以发布证书验证通过；APK 落在 `docs/dl/`（库内）与 GitHub Release `apk-v0.7.2`，线上直链 200、长度 37416287 与本地一致。
+- 全站挂载：总站 `docs/apk/songshi-v0.7.2.apk`、APK_BOOKS 条目、`apk-qr/songshi.png`（编码 Release 直链）、`SHA256SUMS.txt` 三项齐全。
 ## v0.7.2 全卷配图入场（001–064）＋主图位置与图例字号
 
 - 64 幅主图全部入场 `docs/img/lesson001–064.jpg`，竖版 1328×1776 统一压到 1040 宽、q84 渐进式，单张 150–450KB，全卷 18MB。
