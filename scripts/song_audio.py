@@ -106,18 +106,24 @@ def to_mp3(wav, mp3):
                     "-ac", "1", "-b:a", "64k", mp3], check=True)
 
 
+DATA_FILES = ["data_001_012", "data_013_024", "data_025_044", "data_045_064"]
+
+
 def lesson_clauses(code):
-    """从 data_*.py 取本课分句，用来定每句的目标时长（0.85 秒/字）。"""
+    """从 data_*.py 取本课分句，用来定每句的目标时长（0.52 秒/字）。"""
     import importlib
     no = int(code)
-    lo = ((no - 1) // 12) * 12 + 1
-    m = importlib.import_module("data_%03d_%03d" % (lo, lo + 11))
-    for l in m.LESSONS:
-        if l["no"] == no:
-            out = []
-            for line in l["lines"]:
-                out += [c for c in re.findall(r"[^，。？！；]+[，。？！；]?", line) if c.strip()]
-            return out
+    for name in DATA_FILES:
+        try:
+            m = importlib.import_module(name)
+        except ModuleNotFoundError:
+            continue
+        for l in m.LESSONS:
+            if l["no"] == no:
+                out = []
+                for line in l["lines"]:
+                    out += [c for c in re.findall(r"[^，。？！；]+[，。？！；]?", line) if c.strip()]
+                return out
     raise KeyError(code)
 
 

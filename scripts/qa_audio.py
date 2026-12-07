@@ -32,10 +32,19 @@ os.makedirs(CACHE, exist_ok=True)
 PUNC = "，。？！；：、"
 
 
+DATA_FILES = ["data_001_012", "data_013_024", "data_025_044", "data_045_064"]
+
+
 def lesson(no):
-    lo = ((no - 1) // 12) * 12 + 1
-    m = importlib.import_module("data_%03d_%03d" % (lo, lo + 11))
-    return [l for l in m.LESSONS if l["no"] == no][0]
+    for name in DATA_FILES:
+        try:
+            m = importlib.import_module(name)
+        except ModuleNotFoundError:
+            continue
+        for l in m.LESSONS:
+            if l["no"] == no:
+                return l
+    raise KeyError(no)
 
 
 def plain(s):
