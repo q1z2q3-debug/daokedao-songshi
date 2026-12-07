@@ -76,7 +76,7 @@ def marked(py, tone):
 def build(title, lesson, phrases, out, bg="#f7f4ec", embed=False, hint="红 线 是 声 调 的 走 向 ： 高 处 起 声 ， 低 处 落 声 ； 线 长 音 长 ， 平 声 长 、 仄 声 短"):
     n = len(phrases)
     top = 64 if embed else TOP
-    H = top + ROW_H * n + 370
+    H = top + ROW_H * n + 400
     o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
          f'role="img" aria-label="{title} 拼音声调线谱 田字格">',
          ]
@@ -131,7 +131,7 @@ def build(title, lesson, phrases, out, bg="#f7f4ec", embed=False, hint="红 线 
     # 图例：2×2
     ly = top + ROW_H * n + 26
     o.append(f'<line x1="70" y1="{ly}" x2="{W-70}" y2="{ly}" stroke="#c9c0ae" stroke-width="1"/>')
-    o.append(_t(86, ly + 32, "四 声 的 走 向", 16, "#5b5f66", "start", 1))
+    o.append(_t(86, ly + 34, "四 声 的 走 向", 22, "#5b5f66", "start", 1))
     items = [(1, "一声 ˉ 高平", "春 风 花 知 声", 86, ly + 82),
              (2, "二声 ˊ 上扬", "眠 闻 来 啼 觉", 506, ly + 82),
              (3, "三声 ˇ 先降后升", "晓 鸟 雨 少", 86, ly + 162),
@@ -141,13 +141,13 @@ def build(title, lesson, phrases, out, bg="#f7f4ec", embed=False, hint="红 线 
         pts = [(bx + t * 60, cb - (v - 1) * 11) for t, v in TONE[tn]]
         d = f"M {pts[0][0]:.1f} {pts[0][1]:.1f} " + " ".join(f"L {x:.1f} {y:.1f}" for x, y in pts[1:])
         o.append(f'<path d="{d}" fill="none" stroke="{RED}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>')
-        o.append(_t(bx + 84, ct + 18, lab, 15, INK, "start", 0))
-        o.append(_t(bx + 84, ct + 40, eg, 13, "#8b8377", "start", 1))
+        o.append(_t(bx + 84, ct + 20, lab, 21, INK, "start", 0))
+        o.append(_t(bx + 84, ct + 46, eg, 18, "#8b8377", "start", 1))
 
-    o.append(_t(86, ly + 228, "平 声 （一 声 、 二 声） 线 长 ， 可 以 拖 ； 仄 声 （三 声 、 四 声） 线 短 ， 收 得 住 。",
-                14, "#5b5f66", "start", 0))
-    o.append(_t(86, ly + 252, "吟 时 一 字 一 顿 ， 句 末 换 气 ； 先 照 红 线 念 三 遍 ， 再 合 书 念 。",
-                14, "#5b5f66", "start", 0))
+    o.append(_t(86, ly + 236, "平 声 （一 声 、 二 声） 线 长 ， 可 以 拖 ； 仄 声 （三 声 、 四 声） 线 短 ， 收 得 住 。",
+                19, "#5b5f66", "start", 0))
+    o.append(_t(86, ly + 268, "吟 时 一 字 一 顿 ， 句 末 换 气 ； 先 照 红 线 念 三 遍 ， 再 合 书 念 。",
+                19, "#5b5f66", "start", 0))
 
     o.append(f'<line x1="70" y1="{H-58}" x2="{W-70}" y2="{H-58}" stroke="#b9b0a0" stroke-width="1"/>')
     o.append(_t(70, H - 28, f"润 泽 说 · 道 可 道 之 宋 诗 · 第 {lesson} 课 · {title}", 15, "#5b5f66", "start", 1))

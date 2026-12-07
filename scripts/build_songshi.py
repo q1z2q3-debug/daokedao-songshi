@@ -267,13 +267,13 @@ def lesson_page(d, svg):
 
 {TABS}
 
-{hero}
 <div class="wrap2">
 
 <!-- ================= 儿童版 ================= -->
 <section class="v-kid kid">
   <div class="kk">儿 童 版</div>
   <div class="poem">{poem_lines}</div>
+{hero}
   <div class="scorebox">
 {svg}
   </div>
