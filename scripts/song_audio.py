@@ -1,6 +1,11 @@
 # -*- coding: utf-8 -*-
 """宋诗卷音轨装配：报题一遍 + 全诗朗诵 → 底乐 → mp3。一条轨，一课一件。
 
+TTS 替字（页面照原诗，只改喂给 TTS 的文本；详见 daokedao-poem-audio 技能）：
+    蛱 jiá → 颊     （005「惟有蜻蜓蛱蝶飞」原读 jià）
+    亡 wú  → 无     （008「最喜小儿亡赖」原读 wáng）
+验收：python3 scripts/qa_audio.py --all --asr-text /tmp/asr/asr_text.json
+
 输入（音频/ 目录，每课五条，全部来自 TTS）：
     第NNN课-报题.wav         「诗名，宋，作者」
     第NNN课-跟读-a.wav / -b.wav   两句一段朗读（整首一次合成易被审核拦）
