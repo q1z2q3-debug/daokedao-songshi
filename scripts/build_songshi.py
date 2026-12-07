@@ -190,6 +190,11 @@ def lesson_page(d, svg):
         f'  <tr><td class="k">{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in d["par"]["struct"])
     zuo = "\n".join(f"  <p>{p}</p>" for p in d["par"]["zuozhe"])
     qs = "\n".join(f"  <li>{q}<span class=\"ans\">要点：{a}</span></li>" for q, a in d["par"]["questions"])
+    hero = ""
+    _p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "img", f"lesson{no:03d}.jpg")
+    if os.path.exists(_p):
+        hero = (f'<figure class="hero"><img src="img/lesson{no:03d}.jpg" alt="{d["title"]}" loading="lazy">'
+                f'<figcaption>图 · {d["title"]}　（{d["author"]}）</figcaption></figure>\n')
     tili = ""
     if d["par"].get("note"):
         tili = (f'  <h2>给家长的一句</h2>\n  <div class="gloss">{d["par"]["note"]}</div>')
@@ -205,6 +210,7 @@ def lesson_page(d, svg):
 
 {TABS}
 
+{hero}
 <div class="wrap2">
 
 <!-- ================= 儿童版 ================= -->
