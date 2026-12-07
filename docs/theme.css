@@ -257,7 +257,7 @@ footer {
     color: #8A5A52 !important;
     margin: 0 0 3px;
   }
-  .par td.k { color: #8A5A52; }
+  .par td.k { color: #8A5A52; width: auto !important; white-space: normal !important; }
   .par tr > td:nth-child(n+2) { color: #37312A; }
   .par tr > td:nth-child(3) { color: var(--ink2); }
 }

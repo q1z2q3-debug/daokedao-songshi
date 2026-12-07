@@ -38,10 +38,11 @@ font-variant-numeric:tabular-nums}
   <button class="chip" data-band="zhong">中段 6–8 岁</button>
   <button class="chip" data-band="gao">高段 8–11 岁</button>
 </div>
-<style>@media(max-width:560px){.page thead{display:none}.page table td:first-child{white-space:nowrap}}</style>
+<style>@media(max-width:560px){.page thead{display:none}.page table td:first-child{white-space:normal}}</style>
 <p class="small" id="filterNote"></p>
 
-  <h2>启蒙村居（24 首）</h2>
+  <div class="sec">
+  <h2>启蒙村居（<span class="cnt">24</span> 首）</h2>
   <div class="lessons">
     <a class="card" href="lesson001.html" data-band="chu"><span class="n">001</span><span class="t">宿新市徐公店</span><span class="d">杨万里 · 七言绝句</span></a>
     <a class="card" href="lesson002.html" data-band="chu"><span class="n">002</span><span class="t">小池</span><span class="d">杨万里 · 七言绝句</span></a>
@@ -68,7 +69,9 @@ font-variant-numeric:tabular-nums}
     <a class="card" href="lesson023.html" data-band="chu"><span class="n">023</span><span class="t">稚子弄冰</span><span class="d">杨万里 · 七言绝句</span></a>
     <a class="card" href="lesson024.html" data-band="zhong"><span class="n">024</span><span class="t">村居</span><span class="d">张舜民 · 七言绝句</span></a>
   </div>
-  <h2>山水行旅（20 首）</h2>
+  </div>
+  <div class="sec">
+  <h2>山水行旅（<span class="cnt">20</span> 首）</h2>
   <div class="lessons">
     <a class="card" href="lesson025.html" data-band="zhong"><span class="n">025</span><span class="t">游山西村</span><span class="d">陆游 · 七言律诗</span></a>
     <a class="card" href="lesson026.html" data-band="gao"><span class="n">026</span><span class="t">临安春雨初霁</span><span class="d">陆游 · 七言律诗</span></a>
@@ -91,7 +94,9 @@ font-variant-numeric:tabular-nums}
     <a class="card" href="lesson043.html" data-band="gao"><span class="n">043</span><span class="t">新城道中</span><span class="d">苏轼 · 七言律诗</span></a>
     <a class="card" href="lesson044.html" data-band="zhong"><span class="n">044</span><span class="t">海棠</span><span class="d">苏轼 · 七言绝句</span></a>
   </div>
-  <h2>四时节令（13 首）</h2>
+  </div>
+  <div class="sec">
+  <h2>四时节令（<span class="cnt">13</span> 首）</h2>
   <div class="lessons">
     <a class="card" href="lesson045.html" data-band="zhong"><span class="n">045</span><span class="t">苏堤清明即事</span><span class="d">吴惟信 · 七言绝句</span></a>
     <a class="card" href="lesson046.html" data-band="zhong"><span class="n">046</span><span class="t">浣溪沙·簌簌衣巾落枣花</span><span class="d">苏轼 · 词 · 浣溪沙</span></a>
@@ -107,7 +112,9 @@ font-variant-numeric:tabular-nums}
     <a class="card" href="lesson056.html" data-band="zhong"><span class="n">056</span><span class="t">雪梅</span><span class="d">卢钺 · 七言绝句</span></a>
     <a class="card" href="lesson057.html" data-band="zhong"><span class="n">057</span><span class="t">春日</span><span class="d">汪藻 · 七言绝句</span></a>
   </div>
-  <h2>理趣咏物（7 首）</h2>
+  </div>
+  <div class="sec">
+  <h2>理趣咏物（<span class="cnt">7</span> 首）</h2>
   <div class="lessons">
     <a class="card" href="lesson058.html" data-band="zhong"><span class="n">058</span><span class="t">登飞来峰</span><span class="d">王安石 · 七言绝句</span></a>
     <a class="card" href="lesson059.html" data-band="zhong"><span class="n">059</span><span class="t">题西林壁</span><span class="d">苏轼 · 七言绝句</span></a>
@@ -116,6 +123,7 @@ font-variant-numeric:tabular-nums}
     <a class="card" href="lesson062.html" data-band="gao"><span class="n">062</span><span class="t">梅花</span><span class="d">陆游 · 七言绝句</span></a>
     <a class="card" href="lesson063.html" data-band="zhong"><span class="n">063</span><span class="t">卜算子·送鲍浩然之浙东</span><span class="d">王观 · 词 · 卜算子</span></a>
     <a class="card" href="lesson064.html" data-band="gao"><span class="n">064</span><span class="t">清平乐·春归何处</span><span class="d">黄庭坚 · 词 · 清平乐</span></a>
+  </div>
   </div>
 
 <h2>怎么用这一卷</h2>
@@ -141,6 +149,11 @@ font-variant-numeric:tabular-nums}
       if(ok) n++;
     });
     note.textContent = band==='all' ? '' : ('以下 '+n+' 首');
+    document.querySelectorAll('.sec').forEach(function(sec){
+      var vis=[].slice.call(sec.querySelectorAll('a.card')).filter(function(c){return c.style.display!=='none'}).length;
+      var cnt=sec.querySelector('.cnt'); if(cnt) cnt.textContent=vis;
+      sec.style.display = vis? '' : 'none';
+    });
   }
   document.querySelectorAll('button.chip').forEach(function(b){
     b.addEventListener('click',function(){

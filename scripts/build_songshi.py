@@ -244,6 +244,18 @@ def lesson_page(d, svg):
     if d["par"].get("note"):
         tili = (f'  <h2>给家长的一句</h2>\n  <div class="gloss">{d["par"]["note"]}</div>')
 
+    import glob as _glob
+    has_audio = bool(_glob.glob(os.path.join(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))), "音频", f"第{no:03d}课-*-朗诵.mp3")))
+    audio_block = ("""  <div class="audiorow"><div class="audlab">朗 诵 · 报题起头，一句一顿，一气读下来</div>
+    <div class="audwrap">
+      <button class="audbtn" type="button" aria-label="播放"><svg viewBox="0 0 12 12"><path d="M2 1.2v9.6L10.4 6z"/></svg></button>
+      <div class="audbar"><i></i></div>
+      <span class="audtime">--:--</span>
+    </div>
+    <audio preload="metadata"></audio></div>
+""" if has_audio else "")
+
     return f"""{HEAD.format(title=f'第{no:03d}课 {d["title"]} · 儿童版／家长版 · 润泽说 道可道之宋诗',
                         desc=f'{d["title"]}，{d["author"]}。儿童版拼音声调线谱与田字格，家长版讲义与作者详解。')}
 <body class="v-kid"><div class="page">
@@ -265,13 +277,7 @@ def lesson_page(d, svg):
   <div class="scorebox">
 {svg}
   </div>
-  <div class="audiorow"><div class="audlab">朗 诵 · 报题起头，一句一顿，一气读下来</div>
-    <div class="audwrap">
-      <button class="audbtn" type="button" aria-label="播放"><svg viewBox="0 0 12 12"><path d="M2 1.2v9.6L10.4 6z"/></svg></button>
-      <div class="audbar"><i></i></div>
-      <span class="audtime">--:--</span>
-    </div>
-    <audio preload="metadata"></audio></div>
+{audio_block}
   <h2>这首诗在说什么</h2>
 {what}
   <h2>现在做三件事</h2>
@@ -335,7 +341,8 @@ def index_page(lessons):
             f'<span class="n">{d["no"]:03d}</span><span class="t">{d["title"]}</span>'
             f'<span class="d">{d["author"]} · {d["genre"]}</span></a>'
             for d in items)
-        blocks.append(f'  <h2>{sec}（{len(items)} 首）</h2>\n  <div class="lessons">\n{cards}\n  </div>')
+        blocks.append(f'  <div class="sec">\n  <h2>{sec}（<span class="cnt">{len(items)}</span> 首）</h2>\n'
+                      f'  <div class="lessons">\n{cards}\n  </div>\n  </div>')
     body = "\n".join(blocks)
     total = len(lessons)
     html = f"""{HEAD.format(title="润泽说 道可道之宋诗 · 蒙学读本", desc="九十九课之宋诗部分：一课一首，拼音声调线谱、田字格、家长版讲义与作者详解。")}
@@ -356,7 +363,7 @@ def index_page(lessons):
   <button class="chip" data-band="zhong">中段 6–8 岁</button>
   <button class="chip" data-band="gao">高段 8–11 岁</button>
 </div>
-<style>@media(max-width:560px){{.page thead{{display:none}}.page table td:first-child{{white-space:nowrap}}}}</style>
+<style>@media(max-width:560px){{.page thead{{display:none}}.page table td:first-child{{white-space:normal}}}}</style>
 <p class="small" id="filterNote"></p>
 
 {body}
@@ -384,6 +391,11 @@ def index_page(lessons):
       if(ok) n++;
     }});
     note.textContent = band==='all' ? '' : ('以下 '+n+' 首');
+    document.querySelectorAll('.sec').forEach(function(sec){{
+      var vis=[].slice.call(sec.querySelectorAll('a.card')).filter(function(c){{return c.style.display!=='none'}}).length;
+      var cnt=sec.querySelector('.cnt'); if(cnt) cnt.textContent=vis;
+      sec.style.display = vis? '' : 'none';
+    }});
   }}
   document.querySelectorAll('button.chip').forEach(function(b){{
     b.addEventListener('click',function(){{
