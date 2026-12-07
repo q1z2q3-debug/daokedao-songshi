@@ -31,12 +31,22 @@ def level(s, target=-20.0):
     return s.apply_gain(target - s.dBFS) if len(s) else s
 
 
-def split2(path):
-    """一段两小句 → 两个 AudioSegment。"""
+def split2(path, n=2):
+    """一段 n 小句 → n 个 AudioSegment。"""
     a = AudioSegment.from_wav(path)
     chunks = silence.split_on_silence(a, min_silence_len=240, silence_thresh=-40, keep_silence=80)
     chunks = [c for c in chunks if len(c) > 300]
-    if len(chunks) == 2:
+    if len(chunks) == n:
+        return chunks
+    while len(chunks) > n:
+        gaps = [len(chunks[i + 1]) for i in range(len(chunks) - 1)]
+        i = gaps.index(min(gaps))
+        chunks[i:i + 2] = [chunks[i] + chunks[i + 1]]
+    while len(chunks) < n and chunks:
+        i = max(range(len(chunks)), key=lambda k: len(chunks[k]))
+        h = len(chunks[i]) // 2
+        chunks[i:i + 1] = [chunks[i][:h], chunks[i][h:]]
+    if len(chunks) == n:
         return chunks
     if len(chunks) > 2:
         mid = len(a) // 2
@@ -121,9 +131,10 @@ def build(code, title, bgm):
     if rb is None:
         chunks = split_clauses4(ra)
     else:
+        ncl = len(lesson_clauses(code))
         chunks = []
         for p in (ra, rb):
-            chunks += split2(p)
+            chunks += split2(p, max(1, ncl // 2))
     sents = []
     for k, s in enumerate(chunks):
         w_ = os.path.join(AUD, f"_r{code}{k}.wav")
