@@ -5,7 +5,21 @@
 <meta name="description" content="九十九课之宋诗部分：一课一首，拼音声调线谱、田字格、家长版讲义与作者详解。">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="theme.css">
-<style>.poem{line-height:2.05}.poem div{margin:3px 0}</style>
+<style>.poem{line-height:2.05}.poem div{margin:3px 0}
+/* 自绘朗诵播放条：不依赖原生控件，手机 WebView 里也点得动 */
+.audwrap{display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;border-radius:23px;
+background:#f2f1ee;border:1px solid #e3ddd0}
+.audbtn{flex:0 0 30px;width:30px;height:30px;border:0;border-radius:15px;background:#a6362c;
+display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.audbtn svg{width:12px;height:12px;fill:#fdfaf4;display:block}
+.audbtn:active{transform:scale(.94)}
+.audbar{position:relative;flex:1 1 auto;height:4px;border-radius:2px;background:#ddd6c7;cursor:pointer}
+.audbar i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:#a6362c}
+.audbar::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.audtime{flex:0 0 auto;font:13px/1 -apple-system,"PingFang SC",sans-serif;color:#6b6459;
+font-variant-numeric:tabular-nums}
+.audiorow audio{display:none}
+</style>
 </head>
 <body><div class="page">
 <div class="top"><span>润泽说 道可道之宋诗 · 蒙学</span><span>宋诗六十四课 · 全</span></div>

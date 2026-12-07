@@ -150,7 +150,21 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="theme.css">
-<style>.poem{{line-height:2.05}}.poem div{{margin:3px 0}}</style>
+<style>.poem{{line-height:2.05}}.poem div{{margin:3px 0}}
+/* 自绘朗诵播放条：不依赖原生控件，手机 WebView 里也点得动 */
+.audwrap{{display:flex;align-items:center;gap:14px;height:46px;padding:0 16px;border-radius:23px;
+background:#f2f1ee;border:1px solid #e3ddd0}}
+.audbtn{{flex:0 0 30px;width:30px;height:30px;border:0;border-radius:15px;background:#a6362c;
+display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}}
+.audbtn svg{{width:12px;height:12px;fill:#fdfaf4;display:block}}
+.audbtn:active{{transform:scale(.94)}}
+.audbar{{position:relative;flex:1 1 auto;height:4px;border-radius:2px;background:#ddd6c7;cursor:pointer}}
+.audbar i{{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:#a6362c}}
+.audbar::after{{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}}
+.audtime{{flex:0 0 auto;font:13px/1 -apple-system,"PingFang SC",sans-serif;color:#6b6459;
+font-variant-numeric:tabular-nums}}
+.audiorow audio{{display:none}}
+</style>
 </head>"""
 
 TABS = """<div class="tabs">
@@ -170,6 +184,37 @@ JS = """<script>
       document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
       btn.classList.add('on');
       window.scrollTo({top:0,behavior:'smooth'});
+    });
+  });
+
+  // 自绘播放条
+  var pad=function(n){return n<10?'0'+n:''+n};
+  var mmss=function(t){if(!isFinite(t)||t<0)t=0;return Math.floor(t/60)+':'+pad(Math.floor(t%60))};
+  document.querySelectorAll('.audiorow').forEach(function(row){
+    var a=row.querySelector('audio'), btn=row.querySelector('.audbtn'),
+        bar=row.querySelector('.audbar'), fill=row.querySelector('.audbar i'),
+        time=row.querySelector('.audtime'), icon=btn.querySelector('svg');
+    var PLAY='<path d="M2 1.2v9.6L10.4 6z"/>', PAUSE='<path d="M1.6 1.2h3.1v9.6H1.6zM7.3 1.2h3.1v9.6H7.3z"/>';
+    var setIcon=function(p){icon.innerHTML=p};
+    var refresh=function(){
+      if(a.duration&&isFinite(a.duration)) time.textContent=mmss(a.currentTime)+' / '+mmss(a.duration);
+      fill.style.width=(a.duration? (a.currentTime/a.duration*100):0)+'%';
+    };
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      document.querySelectorAll('audio').forEach(function(x){if(x!==a){x.pause()}});
+      if(a.paused){a.play().catch(function(){time.textContent='点播放'})}else{a.pause()}
+    });
+    a.addEventListener('play',function(){setIcon(PAUSE)});
+    a.addEventListener('pause',function(){setIcon(PLAY)});
+    a.addEventListener('ended',function(){setIcon(PLAY);a.currentTime=0;refresh()});
+    a.addEventListener('timeupdate',refresh);
+    a.addEventListener('loadedmetadata',function(){refresh()});
+    bar.addEventListener('click',function(e){
+      if(!a.duration) return;
+      var r=bar.getBoundingClientRect();
+      a.currentTime=(e.clientX-r.left)/r.width*a.duration;
+      refresh();
     });
   });
 })();
@@ -220,7 +265,13 @@ def lesson_page(d, svg):
   <div class="scorebox">
 {svg}
   </div>
-  <div class="audiorow"><div class="audlab">朗 诵 · 报题起头，一句一顿，一气读下来</div><audio controls preload="metadata"></audio></div>
+  <div class="audiorow"><div class="audlab">朗 诵 · 报题起头，一句一顿，一气读下来</div>
+    <div class="audwrap">
+      <button class="audbtn" type="button" aria-label="播放"><svg viewBox="0 0 12 12"><path d="M2 1.2v9.6L10.4 6z"/></svg></button>
+      <div class="audbar"><i></i></div>
+      <span class="audtime">--:--</span>
+    </div>
+    <audio preload="metadata"></audio></div>
   <h2>这首诗在说什么</h2>
 {what}
   <h2>现在做三件事</h2>
