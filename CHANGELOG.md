@@ -1,3 +1,10 @@
+## v0.7.3 修 0.7.2 启动闪退
+
+- 事故：0.7.2 装上一开就闪退。根因是 `MainActivity.java` 第 37 行模板占位符未替：`Color.parseColor("__PAPER__")` 在 onCreate 里先于 WebView 执行，非法颜色串直接抛 IllegalArgumentException。
+- 修法：该处改为 `#F7F4EE`（与全卷纸色一致）；复出 0.7.3，dex 内已核有 `#F7F4EE`、无 `__PAPER__`，versionCode 73。
+- 0.7.2 保留在 docs/dl 只增不删，标「作废，勿装」，总站入口换到 0.7.3。
+- 教训写进工作流：替字只盯正文不够，模板占位符必须全工程扫一遍再出包。
+
 
 ## v0.7.2 安卓包（APK）首发
 
