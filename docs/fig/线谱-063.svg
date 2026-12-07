@@ -17,7 +17,7 @@
 <path d="M 137.5 150.0 L 167.7 170.0 L 209.5 110.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="137.5" cy="150.0" r="2.6" fill="#9b2d20"/>
 <circle cx="209.5" cy="110.0" r="2.6" fill="#9b2d20"/>
-<text x="173.5" y="212" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shui</text>
+<text x="173.5" y="212" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shuǐ</text>
 <rect x="109.5" y="230.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="173.5" y1="233.0" x2="173.5" y2="355.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="112.5" y1="294.0" x2="234.5" y2="294.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -25,7 +25,7 @@
 <path d="M 312.5 90.0 L 384.5 170.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="312.5" cy="90.0" r="2.6" fill="#9b2d20"/>
 <circle cx="384.5" cy="170.0" r="2.6" fill="#9b2d20"/>
-<text x="348.5" y="212" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shi</text>
+<text x="348.5" y="212" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shì</text>
 <rect x="284.5" y="230.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="348.5" y1="233.0" x2="348.5" y2="355.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="287.5" y1="294.0" x2="409.5" y2="294.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -33,7 +33,7 @@
 <path d="M 487.5 150.0 L 517.7 170.0 L 559.5 110.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="487.5" cy="150.0" r="2.6" fill="#9b2d20"/>
 <circle cx="559.5" cy="110.0" r="2.6" fill="#9b2d20"/>
-<text x="523.5" y="212" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>yan</text>
+<text x="523.5" y="212" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>yǎn</text>
 <rect x="459.5" y="230.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="523.5" y1="233.0" x2="523.5" y2="355.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="462.5" y1="294.0" x2="584.5" y2="294.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -41,7 +41,7 @@
 <path d="M 650.5 90.0 L 746.5 90.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="650.5" cy="90.0" r="2.6" fill="#9b2d20"/>
 <circle cx="746.5" cy="90.0" r="2.6" fill="#9b2d20"/>
-<text x="698.5" y="212" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>bo</text>
+<text x="698.5" y="212" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>bō</text>
 <rect x="634.5" y="230.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="698.5" y1="233.0" x2="698.5" y2="355.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="637.5" y1="294.0" x2="759.5" y2="294.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -49,7 +49,7 @@
 <path d="M 825.5 130.0 L 921.5 90.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="825.5" cy="130.0" r="2.6" fill="#9b2d20"/>
 <circle cx="921.5" cy="90.0" r="2.6" fill="#9b2d20"/>
-<text x="873.5" y="212" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>heng</text>
+<text x="873.5" y="212" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>héng</text>
 <rect x="809.5" y="230.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="873.5" y1="233.0" x2="873.5" y2="355.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="812.5" y1="294.0" x2="934.5" y2="294.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -69,7 +69,7 @@
 <path d="M 125.5 430.0 L 221.5 430.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="125.5" cy="430.0" r="2.6" fill="#9b2d20"/>
 <circle cx="221.5" cy="430.0" r="2.6" fill="#9b2d20"/>
-<text x="173.5" y="552" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shan</text>
+<text x="173.5" y="552" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shān</text>
 <rect x="109.5" y="570.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="173.5" y1="573.0" x2="173.5" y2="695.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="112.5" y1="634.0" x2="234.5" y2="634.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -77,7 +77,7 @@
 <path d="M 312.5 430.0 L 384.5 510.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="312.5" cy="430.0" r="2.6" fill="#9b2d20"/>
 <circle cx="384.5" cy="510.0" r="2.6" fill="#9b2d20"/>
-<text x="348.5" y="552" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shi</text>
+<text x="348.5" y="552" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shì</text>
 <rect x="284.5" y="570.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="348.5" y1="573.0" x2="348.5" y2="695.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="287.5" y1="634.0" x2="409.5" y2="634.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -85,7 +85,7 @@
 <path d="M 475.5 470.0 L 571.5 430.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="475.5" cy="470.0" r="2.6" fill="#9b2d20"/>
 <circle cx="571.5" cy="430.0" r="2.6" fill="#9b2d20"/>
-<text x="523.5" y="552" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>mei</text>
+<text x="523.5" y="552" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>méi</text>
 <rect x="459.5" y="570.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="523.5" y1="573.0" x2="523.5" y2="695.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="462.5" y1="634.0" x2="584.5" y2="634.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -93,7 +93,7 @@
 <path d="M 650.5 430.0 L 746.5 430.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="650.5" cy="430.0" r="2.6" fill="#9b2d20"/>
 <circle cx="746.5" cy="430.0" r="2.6" fill="#9b2d20"/>
-<text x="698.5" y="552" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>feng</text>
+<text x="698.5" y="552" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>fēng</text>
 <rect x="634.5" y="570.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="698.5" y1="573.0" x2="698.5" y2="695.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="637.5" y1="634.0" x2="759.5" y2="634.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -101,7 +101,7 @@
 <path d="M 837.5 430.0 L 909.5 510.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="837.5" cy="430.0" r="2.6" fill="#9b2d20"/>
 <circle cx="909.5" cy="510.0" r="2.6" fill="#9b2d20"/>
-<text x="873.5" y="552" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>ju</text>
+<text x="873.5" y="552" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>jù</text>
 <rect x="809.5" y="570.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="873.5" y1="573.0" x2="873.5" y2="695.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="812.5" y1="634.0" x2="934.5" y2="634.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -121,7 +121,7 @@
 <path d="M 112.5 770.0 L 184.5 850.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="112.5" cy="770.0" r="2.6" fill="#9b2d20"/>
 <circle cx="184.5" cy="850.0" r="2.6" fill="#9b2d20"/>
-<text x="148.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>yu</text>
+<text x="148.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>yù</text>
 <rect x="91.0" y="910.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="148.5" y1="913.0" x2="148.5" y2="1022.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="94.0" y1="967.5" x2="203.0" y2="967.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -129,7 +129,7 @@
 <path d="M 237.5 770.0 L 309.5 850.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="237.5" cy="770.0" r="2.6" fill="#9b2d20"/>
 <circle cx="309.5" cy="850.0" r="2.6" fill="#9b2d20"/>
-<text x="273.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>wen</text>
+<text x="273.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>wèn</text>
 <rect x="216.0" y="910.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="273.5" y1="913.0" x2="273.5" y2="1022.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="219.0" y1="967.5" x2="328.0" y2="967.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -137,7 +137,7 @@
 <path d="M 350.5 810.0 L 446.5 770.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="350.5" cy="810.0" r="2.6" fill="#9b2d20"/>
 <circle cx="446.5" cy="770.0" r="2.6" fill="#9b2d20"/>
-<text x="398.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>xing</text>
+<text x="398.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>xíng</text>
 <rect x="341.0" y="910.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="398.5" y1="913.0" x2="398.5" y2="1022.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="344.0" y1="967.5" x2="453.0" y2="967.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -145,7 +145,7 @@
 <path d="M 475.5 810.0 L 571.5 770.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="475.5" cy="810.0" r="2.6" fill="#9b2d20"/>
 <circle cx="571.5" cy="770.0" r="2.6" fill="#9b2d20"/>
-<text x="523.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>ren</text>
+<text x="523.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>rén</text>
 <rect x="466.0" y="910.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="523.5" y1="913.0" x2="523.5" y2="1022.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="469.0" y1="967.5" x2="578.0" y2="967.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -153,7 +153,7 @@
 <path d="M 612.5 770.0 L 684.5 850.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="612.5" cy="770.0" r="2.6" fill="#9b2d20"/>
 <circle cx="684.5" cy="850.0" r="2.6" fill="#9b2d20"/>
-<text x="648.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>qu</text>
+<text x="648.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>qù</text>
 <rect x="591.0" y="910.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="648.5" y1="913.0" x2="648.5" y2="1022.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="594.0" y1="967.5" x2="703.0" y2="967.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -169,7 +169,7 @@
 <path d="M 850.5 770.0 L 946.5 770.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="850.5" cy="770.0" r="2.6" fill="#9b2d20"/>
 <circle cx="946.5" cy="770.0" r="2.6" fill="#9b2d20"/>
-<text x="898.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>bian</text>
+<text x="898.5" y="892" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>biān</text>
 <rect x="841.0" y="910.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="898.5" y1="913.0" x2="898.5" y2="1022.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="844.0" y1="967.5" x2="953.0" y2="967.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -189,7 +189,7 @@
 <path d="M 125.5 1150.0 L 221.5 1110.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="125.5" cy="1150.0" r="2.6" fill="#9b2d20"/>
 <circle cx="221.5" cy="1110.0" r="2.6" fill="#9b2d20"/>
-<text x="173.5" y="1232" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>mei</text>
+<text x="173.5" y="1232" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>méi</text>
 <rect x="109.5" y="1250.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="173.5" y1="1253.0" x2="173.5" y2="1375.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="112.5" y1="1314.0" x2="234.5" y2="1314.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -197,7 +197,7 @@
 <path d="M 312.5 1170.0 L 342.7 1190.0 L 384.5 1130.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="312.5" cy="1170.0" r="2.6" fill="#9b2d20"/>
 <circle cx="384.5" cy="1130.0" r="2.6" fill="#9b2d20"/>
-<text x="348.5" y="1232" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>yan</text>
+<text x="348.5" y="1232" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>yǎn</text>
 <rect x="284.5" y="1250.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="348.5" y1="1253.0" x2="348.5" y2="1375.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="287.5" y1="1314.0" x2="409.5" y2="1314.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -205,7 +205,7 @@
 <path d="M 475.5 1150.0 L 571.5 1110.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="475.5" cy="1150.0" r="2.6" fill="#9b2d20"/>
 <circle cx="571.5" cy="1110.0" r="2.6" fill="#9b2d20"/>
-<text x="523.5" y="1232" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>ying</text>
+<text x="523.5" y="1232" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>yíng</text>
 <rect x="459.5" y="1250.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="523.5" y1="1253.0" x2="523.5" y2="1375.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="462.5" y1="1314.0" x2="584.5" y2="1314.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -213,7 +213,7 @@
 <path d="M 650.5 1150.0 L 746.5 1110.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="650.5" cy="1150.0" r="2.6" fill="#9b2d20"/>
 <circle cx="746.5" cy="1110.0" r="2.6" fill="#9b2d20"/>
-<text x="698.5" y="1232" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>ying</text>
+<text x="698.5" y="1232" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>yíng</text>
 <rect x="634.5" y="1250.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="698.5" y1="1253.0" x2="698.5" y2="1375.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="637.5" y1="1314.0" x2="759.5" y2="1314.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -221,7 +221,7 @@
 <path d="M 837.5 1110.0 L 909.5 1190.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="837.5" cy="1110.0" r="2.6" fill="#9b2d20"/>
 <circle cx="909.5" cy="1190.0" r="2.6" fill="#9b2d20"/>
-<text x="873.5" y="1232" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>chu</text>
+<text x="873.5" y="1232" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>chù</text>
 <rect x="809.5" y="1250.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="873.5" y1="1253.0" x2="873.5" y2="1375.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="812.5" y1="1314.0" x2="934.5" y2="1314.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -241,7 +241,7 @@
 <path d="M 125.5 1490.0 L 221.5 1450.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="125.5" cy="1490.0" r="2.6" fill="#9b2d20"/>
 <circle cx="221.5" cy="1450.0" r="2.6" fill="#9b2d20"/>
-<text x="173.5" y="1572" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>cai</text>
+<text x="173.5" y="1572" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>cái</text>
 <rect x="109.5" y="1590.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="173.5" y1="1593.0" x2="173.5" y2="1715.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="112.5" y1="1654.0" x2="234.5" y2="1654.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -249,7 +249,7 @@
 <path d="M 312.5 1510.0 L 342.7 1530.0 L 384.5 1470.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="312.5" cy="1510.0" r="2.6" fill="#9b2d20"/>
 <circle cx="384.5" cy="1470.0" r="2.6" fill="#9b2d20"/>
-<text x="348.5" y="1572" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shi</text>
+<text x="348.5" y="1572" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shǐ</text>
 <rect x="284.5" y="1590.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="348.5" y1="1593.0" x2="348.5" y2="1715.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="287.5" y1="1654.0" x2="409.5" y2="1654.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -257,7 +257,7 @@
 <path d="M 487.5 1450.0 L 559.5 1530.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="487.5" cy="1450.0" r="2.6" fill="#9b2d20"/>
 <circle cx="559.5" cy="1530.0" r="2.6" fill="#9b2d20"/>
-<text x="523.5" y="1572" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>song</text>
+<text x="523.5" y="1572" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>sòng</text>
 <rect x="459.5" y="1590.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="523.5" y1="1593.0" x2="523.5" y2="1715.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="462.5" y1="1654.0" x2="584.5" y2="1654.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -265,7 +265,7 @@
 <path d="M 650.5 1450.0 L 746.5 1450.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="650.5" cy="1450.0" r="2.6" fill="#9b2d20"/>
 <circle cx="746.5" cy="1450.0" r="2.6" fill="#9b2d20"/>
-<text x="698.5" y="1572" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>chun</text>
+<text x="698.5" y="1572" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>chūn</text>
 <rect x="634.5" y="1590.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="698.5" y1="1593.0" x2="698.5" y2="1715.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="637.5" y1="1654.0" x2="759.5" y2="1654.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -273,7 +273,7 @@
 <path d="M 825.5 1450.0 L 921.5 1450.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="825.5" cy="1450.0" r="2.6" fill="#9b2d20"/>
 <circle cx="921.5" cy="1450.0" r="2.6" fill="#9b2d20"/>
-<text x="873.5" y="1572" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>gui</text>
+<text x="873.5" y="1572" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>guī</text>
 <rect x="809.5" y="1590.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="873.5" y1="1593.0" x2="873.5" y2="1715.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="812.5" y1="1654.0" x2="934.5" y2="1654.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -293,7 +293,7 @@
 <path d="M 137.5 1790.0 L 209.5 1870.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="137.5" cy="1790.0" r="2.6" fill="#9b2d20"/>
 <circle cx="209.5" cy="1870.0" r="2.6" fill="#9b2d20"/>
-<text x="173.5" y="1912" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>you</text>
+<text x="173.5" y="1912" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>yòu</text>
 <rect x="109.5" y="1930.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="173.5" y1="1933.0" x2="173.5" y2="2055.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="112.5" y1="1994.0" x2="234.5" y2="1994.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -301,7 +301,7 @@
 <path d="M 312.5 1790.0 L 384.5 1870.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="312.5" cy="1790.0" r="2.6" fill="#9b2d20"/>
 <circle cx="384.5" cy="1870.0" r="2.6" fill="#9b2d20"/>
-<text x="348.5" y="1912" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>song</text>
+<text x="348.5" y="1912" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>sòng</text>
 <rect x="284.5" y="1930.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="348.5" y1="1933.0" x2="348.5" y2="2055.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="287.5" y1="1994.0" x2="409.5" y2="1994.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -309,7 +309,7 @@
 <path d="M 475.5 1790.0 L 571.5 1790.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="475.5" cy="1790.0" r="2.6" fill="#9b2d20"/>
 <circle cx="571.5" cy="1790.0" r="2.6" fill="#9b2d20"/>
-<text x="523.5" y="1912" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>jun</text>
+<text x="523.5" y="1912" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>jūn</text>
 <rect x="459.5" y="1930.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="523.5" y1="1933.0" x2="523.5" y2="2055.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="462.5" y1="1994.0" x2="584.5" y2="1994.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -317,7 +317,7 @@
 <path d="M 650.5 1790.0 L 746.5 1790.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="650.5" cy="1790.0" r="2.6" fill="#9b2d20"/>
 <circle cx="746.5" cy="1790.0" r="2.6" fill="#9b2d20"/>
-<text x="698.5" y="1912" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>gui</text>
+<text x="698.5" y="1912" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>guī</text>
 <rect x="634.5" y="1930.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="698.5" y1="1933.0" x2="698.5" y2="2055.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="637.5" y1="1994.0" x2="759.5" y2="1994.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -325,7 +325,7 @@
 <path d="M 837.5 1790.0 L 909.5 1870.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="837.5" cy="1790.0" r="2.6" fill="#9b2d20"/>
 <circle cx="909.5" cy="1870.0" r="2.6" fill="#9b2d20"/>
-<text x="873.5" y="1912" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>qu</text>
+<text x="873.5" y="1912" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>qù</text>
 <rect x="809.5" y="1930.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="873.5" y1="1933.0" x2="873.5" y2="2055.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="812.5" y1="1994.0" x2="934.5" y2="1994.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -345,7 +345,7 @@
 <path d="M 112.5 2130.0 L 184.5 2210.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="112.5" cy="2130.0" r="2.6" fill="#9b2d20"/>
 <circle cx="184.5" cy="2210.0" r="2.6" fill="#9b2d20"/>
-<text x="148.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>ruo</text>
+<text x="148.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>ruò</text>
 <rect x="91.0" y="2270.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="148.5" y1="2273.0" x2="148.5" y2="2382.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="94.0" y1="2327.5" x2="203.0" y2="2327.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -353,7 +353,7 @@
 <path d="M 237.5 2130.0 L 309.5 2210.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="237.5" cy="2130.0" r="2.6" fill="#9b2d20"/>
 <circle cx="309.5" cy="2210.0" r="2.6" fill="#9b2d20"/>
-<text x="273.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>dao</text>
+<text x="273.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>dào</text>
 <rect x="216.0" y="2270.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="273.5" y1="2273.0" x2="273.5" y2="2382.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="219.0" y1="2327.5" x2="328.0" y2="2327.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -361,7 +361,7 @@
 <path d="M 350.5 2130.0 L 446.5 2130.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="350.5" cy="2130.0" r="2.6" fill="#9b2d20"/>
 <circle cx="446.5" cy="2130.0" r="2.6" fill="#9b2d20"/>
-<text x="398.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>jiang</text>
+<text x="398.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>jiāng</text>
 <rect x="341.0" y="2270.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="398.5" y1="2273.0" x2="398.5" y2="2382.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="344.0" y1="2327.5" x2="453.0" y2="2327.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -369,7 +369,7 @@
 <path d="M 475.5 2170.0 L 571.5 2130.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="475.5" cy="2170.0" r="2.6" fill="#9b2d20"/>
 <circle cx="571.5" cy="2130.0" r="2.6" fill="#9b2d20"/>
-<text x="523.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>nan</text>
+<text x="523.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>nán</text>
 <rect x="466.0" y="2270.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="523.5" y1="2273.0" x2="523.5" y2="2382.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="469.0" y1="2327.5" x2="578.0" y2="2327.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -377,7 +377,7 @@
 <path d="M 612.5 2190.0 L 642.7 2210.0 L 684.5 2150.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="612.5" cy="2190.0" r="2.6" fill="#9b2d20"/>
 <circle cx="684.5" cy="2150.0" r="2.6" fill="#9b2d20"/>
-<text x="648.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>gan</text>
+<text x="648.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>gǎn</text>
 <rect x="591.0" y="2270.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="648.5" y1="2273.0" x2="648.5" y2="2382.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="594.0" y1="2327.5" x2="703.0" y2="2327.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -385,7 +385,7 @@
 <path d="M 737.5 2130.0 L 809.5 2210.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="737.5" cy="2130.0" r="2.6" fill="#9b2d20"/>
 <circle cx="809.5" cy="2210.0" r="2.6" fill="#9b2d20"/>
-<text x="773.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shang</text>
+<text x="773.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>shàng</text>
 <rect x="716.0" y="2270.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="773.5" y1="2273.0" x2="773.5" y2="2382.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="719.0" y1="2327.5" x2="828.0" y2="2327.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -393,7 +393,7 @@
 <path d="M 850.5 2130.0 L 946.5 2130.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="850.5" cy="2130.0" r="2.6" fill="#9b2d20"/>
 <circle cx="946.5" cy="2130.0" r="2.6" fill="#9b2d20"/>
-<text x="898.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>chun</text>
+<text x="898.5" y="2252" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>chūn</text>
 <rect x="841.0" y="2270.0" width="115.0" height="115.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="898.5" y1="2273.0" x2="898.5" y2="2382.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="844.0" y1="2327.5" x2="953.0" y2="2327.5" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -413,7 +413,7 @@
 <path d="M 125.5 2470.0 L 221.5 2470.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="125.5" cy="2470.0" r="2.6" fill="#9b2d20"/>
 <circle cx="221.5" cy="2470.0" r="2.6" fill="#9b2d20"/>
-<text x="173.5" y="2592" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>qian</text>
+<text x="173.5" y="2592" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>qiān</text>
 <rect x="109.5" y="2610.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="173.5" y1="2613.0" x2="173.5" y2="2735.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="112.5" y1="2674.0" x2="234.5" y2="2674.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -421,7 +421,7 @@
 <path d="M 312.5 2470.0 L 384.5 2550.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="312.5" cy="2470.0" r="2.6" fill="#9b2d20"/>
 <circle cx="384.5" cy="2550.0" r="2.6" fill="#9b2d20"/>
-<text x="348.5" y="2592" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>wan</text>
+<text x="348.5" y="2592" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>wàn</text>
 <rect x="284.5" y="2610.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="348.5" y1="2613.0" x2="348.5" y2="2735.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="287.5" y1="2674.0" x2="409.5" y2="2674.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -429,7 +429,7 @@
 <path d="M 475.5 2510.0 L 571.5 2470.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="475.5" cy="2510.0" r="2.6" fill="#9b2d20"/>
 <circle cx="571.5" cy="2470.0" r="2.6" fill="#9b2d20"/>
-<text x="523.5" y="2592" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>he</text>
+<text x="523.5" y="2592" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>hé</text>
 <rect x="459.5" y="2610.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="523.5" y1="2613.0" x2="523.5" y2="2735.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="462.5" y1="2674.0" x2="584.5" y2="2674.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -437,7 +437,7 @@
 <path d="M 650.5 2470.0 L 746.5 2470.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="650.5" cy="2470.0" r="2.6" fill="#9b2d20"/>
 <circle cx="746.5" cy="2470.0" r="2.6" fill="#9b2d20"/>
-<text x="698.5" y="2592" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>chun</text>
+<text x="698.5" y="2592" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>chūn</text>
 <rect x="634.5" y="2610.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="698.5" y1="2613.0" x2="698.5" y2="2735.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="637.5" y1="2674.0" x2="759.5" y2="2674.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
@@ -445,7 +445,7 @@
 <path d="M 837.5 2470.0 L 909.5 2550.0" fill="none" stroke="#9b2d20" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 <circle cx="837.5" cy="2470.0" r="2.6" fill="#9b2d20"/>
 <circle cx="909.5" cy="2550.0" r="2.6" fill="#9b2d20"/>
-<text x="873.5" y="2592" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>zhu</text>
+<text x="873.5" y="2592" font-size="21" fill="#4a4f57" text-anchor="middle" font-family='"Noto Serif","DejaVu Serif",serif'>zhù</text>
 <rect x="809.5" y="2610.0" width="128.0" height="128.0" fill="none" stroke="#c4baa6" stroke-width="1.2"/>
 <line x1="873.5" y1="2613.0" x2="873.5" y2="2735.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>
 <line x1="812.5" y1="2674.0" x2="934.5" y2="2674.0" stroke="#cfc6b4" stroke-width="1" stroke-dasharray="6 5"/>

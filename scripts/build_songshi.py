@@ -81,7 +81,32 @@ PYFIX = {
     (63, "那"): ("nǎ", 3),
     (64, "啭"): ("zhuàn", 4),
     (64, "蔷"): ("qiáng", 2),
+    (1, "处"): ("chù", 4),
+    (3, "中"): ("zhōng", 1),
+    (4, "长"): ("cháng", 2),
+    (5, "长"): ("cháng", 2),
+    (11, "重"): ("chóng", 2),
+    (12, "长"): ("cháng", 2),
+    (35, "长"): ("cháng", 2),
+    (37, "重"): ("chóng", 2),
+    (46, "长"): ("cháng", 2),
+    (48, "长"): ("cháng", 2),
+    (49, "长"): ("cháng", 2),
+    (50, "长"): ("cháng", 2),
 }
+
+
+def _plain(py):
+    """PYFIX 里的拼音可能带调号，统一还原成不带调的字母（ü 记作 v）。"""
+    import unicodedata
+    out = []
+    for ch in py:
+        if ch == "ü":
+            out.append("v")
+            continue
+        d = unicodedata.normalize("NFD", ch)
+        out.append(d[0])
+    return "".join(out)
 
 
 def phrases_of(lines, no=None):
@@ -101,8 +126,19 @@ def phrases_of(lines, no=None):
                 p = p[: -1]
             fix = PYFIX.get((no, ch))
             if fix:
-                p, tone = fix
+                p, tone = _plain(fix[0]), fix[1]
             row.append((ch, p, tone))
+        # 「无处」的处读 chù
+        for i in range(1, len(row)):
+            if row[i][0] == "处" and row[i - 1][0] == "无":
+                row[i] = ("处", "chu", 4)
+        # 一、不 的变调：后字四声则读二声（一径 yí jìng、不入 bú rù）
+        for i, (ch, p, tone) in enumerate(row[:-1]):
+            nxt = row[i + 1][2]
+            if ch == "一" and tone == 1 and nxt == 4:
+                row[i] = (ch, "yi", 2)
+            elif ch == "不" and tone == 4 and nxt == 4:
+                row[i] = (ch, "bu", 2)
         rows.append(row)
     return rows
 

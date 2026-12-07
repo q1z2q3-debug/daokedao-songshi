@@ -41,6 +41,38 @@ def _t(x, y, s, size, fill=INK, anchor="middle", ls=2, font=CN):
             f'text-anchor="{anchor}" font-family=\'{font}\' letter-spacing="{ls}">{s}</text>')
 
 
+_MARK = {
+    "a": "āáǎà", "o": "ōóǒò", "e": "ēéěè",
+    "i": "īíǐì", "u": "ūúǔù", "v": "ǖǘǚǜ",
+}
+
+
+def marked(py, tone):
+    """给无调拼音补上声调符号（lv4 → lǜ）。轻声不加符号。"""
+    if not tone:
+        return py.replace("v", "ü")
+    s = py.replace("v", "ü").replace("u:", "ü")
+    if tone < 1 or tone > 4:
+        return s
+    idx = -1
+    if "a" in s:
+        idx = s.index("a")
+    elif "e" in s:
+        idx = s.index("e")
+    elif "ou" in s:
+        idx = s.index("o")
+    else:
+        for i in range(len(s) - 1, -1, -1):
+            if s[i] in "aeiouü":
+                idx = i
+                break
+    if idx < 0:
+        return s
+    ch = s[idx]
+    rep = _MARK["v" if ch == "ü" else ch][tone - 1]
+    return s[:idx] + rep + s[idx + 1:]
+
+
 def build(title, lesson, phrases, out, bg="#f7f4ec", embed=False, hint="红 线 是 声 调 的 走 向 ： 高 处 起 声 ， 低 处 落 声 ； 线 长 音 长 ， 平 声 长 、 仄 声 短"):
     n = len(phrases)
     top = 64 if embed else TOP
@@ -88,7 +120,7 @@ def build(title, lesson, phrases, out, bg="#f7f4ec", embed=False, hint="红 线 
                 o.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.6" fill="{RED}"/>')
             # 拼音
             o.append(f'<text x="{cx}" y="{base+148}" font-size="21" fill="#4a4f57" '
-                     f'text-anchor="middle" font-family=\'{PYF}\'>{py}</text>')
+                     f'text-anchor="middle" font-family=\'{PYF}\'>{marked(py, tone)}</text>')
             # 田字格
             bx, by = cx - box / 2, base + 166
             o.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{box:.1f}" height="{box:.1f}" fill="none" stroke="#c4baa6" stroke-width="1.2"/>')
