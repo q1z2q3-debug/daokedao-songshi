@@ -330,6 +330,23 @@ def build_lesson(d):
     return svgpath
 
 
+
+def apk_block():
+    """首页安卓包下载块：包存在才出，灌 APK 资产时按标记剥除。"""
+    import hashlib
+    ver = open(os.path.join(ROOT, "VERSION"), encoding="utf-8").read().strip()
+    apk = os.path.join(ROOT, "dist", f"daokedao-songshi-v{ver}.apk")
+    if not os.path.exists(apk):
+        return ""
+    size = os.path.getsize(apk)
+    sha = hashlib.sha256(open(apk, "rb").read()).hexdigest()[:12]
+    return (f"""<!-- apk-dl:start -->
+<h2>安卓离线包</h2>
+<p class="small">六十四课整本装进手机：断网可读、零权限、宋体内置，六十四条朗诵音轨与六十四幅主图全在包内，不必联网。<br>
+<a href="dl/daokedao-songshi-v{ver}.apk">daokedao-songshi-v{ver}.apk</a>（{size//1048576} MB）· 校验值见 <a href="dl/SHA256SUMS.txt">SHA256SUMS.txt</a>（SHA-256 {sha}…）。</p>
+<!-- apk-dl:end -->""")
+
+
 def index_page(lessons):
     secs = {}
     for d in lessons:
@@ -345,6 +362,7 @@ def index_page(lessons):
                       f'  <div class="lessons">\n{cards}\n  </div>\n  </div>')
     body = "\n".join(blocks)
     total = len(lessons)
+    APK = apk_block()
     html = f"""{HEAD.format(title="润泽说 道可道之宋诗 · 蒙学读本", desc="九十九课之宋诗部分：一课一首，拼音声调线谱、田字格、家长版讲义与作者详解。")}
 <body><div class="page">
 <div class="top"><span>{BOOK}</span><span>宋诗六十四课 · 全</span></div>
@@ -365,6 +383,8 @@ def index_page(lessons):
 </div>
 <style>@media(max-width:560px){{.page thead{{display:none}}.page table td:first-child{{white-space:normal}}}}</style>
 <p class="small" id="filterNote"></p>
+
+{APK}
 
 {body}
 
